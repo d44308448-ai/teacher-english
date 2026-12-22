@@ -1,0 +1,3523 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Teacher English — AI Shaxsiy Ingliz Tili O‘qituvchingiz</title>
+  <style>
+    /* ============================================
+       TEACHER ENGLISH — DESIGN SYSTEM & VARIABLES
+       Typography strictly constrained to 14px - 24px
+       ============================================ */
+    :root {
+      --font-primary: "Lucida Calligraphy", "Apple Chancery", "Segoe Script", "URW Chancery L", cursive, serif;
+      --font-secondary: "Magncta", "Magenta", Georgia, "Times New Roman", serif;
+      --font-ui: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --active-body-font: var(--font-primary);
+      --base-size: 16px;
+
+      /* Light Mode Palette — Academic Parchment & Emerald */
+      --bg-page: #F6F4EF;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #EFECE4;
+      --bg-sidebar: #16302B;
+      --text-main: #1C2624;
+      --text-muted: #52615D;
+      --text-sidebar: #E8F1EE;
+      --text-sidebar-muted: #9CB6AE;
+      --border: #DDD7C9;
+
+      --accent: #0F766E;
+      --accent-hover: #0D5F59;
+      --accent-soft: #E6F4F2;
+      --accent-2: #4338CA;
+      --accent-2-soft: #EEF0FE;
+      --amber: #B45309;
+      --amber-soft: #FEF3C7;
+      --danger: #B91C1C;
+      --danger-soft: #FEE2E2;
+      --success: #15803D;
+      --success-soft: #DCFCE7;
+
+      --shadow-sm: 0 2px 6px rgba(22, 48, 43, 0.05);
+      --shadow-md: 0 8px 24px rgba(22, 48, 43, 0.08);
+      --shadow-lg: 0 16px 40px rgba(22, 48, 43, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --sidebar-w: 270px;
+      --transition: 0.22s ease;
+    }
+
+    [data-theme="dark"] {
+      --bg-page: #0F1716;
+      --bg-surface: #182321;
+      --bg-subtle: #202E2B;
+      --bg-sidebar: #0B1211;
+      --text-main: #ECF3F1;
+      --text-muted: #9FB4AF;
+      --text-sidebar: #E8F1EE;
+      --text-sidebar-muted: #8FA6A0;
+      --border: #2C3D39;
+
+      --accent: #2DD4BF;
+      --accent-hover: #14B8A6;
+      --accent-soft: rgba(45, 212, 191, 0.13);
+      --accent-2: #818CF8;
+      --accent-2-soft: rgba(129, 140, 248, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --danger: #F87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --success: #4ADE80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+      --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--active-body-font);
+      font-size: var(--base-size);
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    /* Typography scale strictly 14px - 24px */
+    h1 { font-family: var(--font-primary); font-size: 24px; line-height: 1.35; margin: 0 0 10px; font-weight: 700; }
+    h2 { font-family: var(--font-primary); font-size: 22px; line-height: 1.35; margin: 0 0 10px; font-weight: 700; }
+    h3 { font-family: var(--font-secondary); font-size: 20px; line-height: 1.38; margin: 0 0 8px; font-weight: 700; }
+    h4 { font-family: var(--font-secondary); font-size: 18px; line-height: 1.4; margin: 0 0 6px; font-weight: 700; }
+    p  { font-size: 16px; margin: 0 0 10px; }
+    small, .caption, .meta { font-size: 14px; color: var(--text-muted); }
+    .rule-text { font-size: 18px; line-height: 1.55; }
+    .font-secondary { font-family: var(--font-secondary); }
+    .font-ui { font-family: var(--font-ui); }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--bg-sidebar);
+      color: var(--text-sidebar);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      padding: 18px 14px;
+      overflow-y: auto;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: var(--shadow-md);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 8px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #14B8A6, #4338CA);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-primary);
+      font-size: 18px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      color: var(--text-sidebar-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-sidebar-muted);
+      font-family: var(--font-secondary);
+      font-size: 15px;
+      text-align: left;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(90deg, rgba(45, 212, 191, 0.24), rgba(67, 56, 202, 0.16));
+      color: #FFFFFF;
+      border-color: rgba(45, 212, 191, 0.35);
+      font-weight: 700;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 18px;
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-family: var(--font-secondary);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .status-pill.demo {
+      background: rgba(245, 158, 11, 0.2);
+      color: #FCD34D;
+    }
+
+    .status-pill.live {
+      background: rgba(34, 197, 94, 0.22);
+      color: #86EFAC;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      width: calc(100% - var(--sidebar-w));
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .topbar-title {
+      font-family: var(--font-primary);
+      font-size: 19px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Page Container */
+    .content-wrap {
+      padding: 24px;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .page {
+      display: none;
+      animation: fadeSlide 0.25s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .card.hoverable:hover {
+      border-color: var(--accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #16302B 0%, #0F766E 62%, #312E81 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card p, .hero-card .meta {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    /* Grid Helpers */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    /* Stat Cards */
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-num {
+      font-family: var(--font-secondary);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-family: var(--font-secondary);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-decoration: none;
+      line-height: 1.25;
+      min-height: 44px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    .btn-hero {
+      background: #FFFFFF;
+      color: #16302B;
+    }
+    .btn-hero:hover { background: #E6F4F2; }
+
+    .btn-hero-outline {
+      background: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+    .btn-hero-outline:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(185, 28, 28, 0.25);
+    }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 14px;
+      min-height: 36px;
+      border-radius: 9px;
+    }
+
+    /* Badges & Notices */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .badge-teal   { background: var(--accent-soft); color: var(--accent); }
+    .badge-indigo { background: var(--accent-2-soft); color: var(--accent-2); }
+    .badge-amber  { background: var(--amber-soft); color: var(--amber); }
+    .badge-green  { background: var(--success-soft); color: var(--success); }
+    .badge-red    { background: var(--danger-soft); color: var(--danger); }
+
+    .notice {
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 15px;
+      margin-bottom: 16px;
+      border-left: 4px solid;
+      line-height: 1.55;
+    }
+
+    .notice-amber  { background: var(--amber-soft); border-color: var(--amber); color: var(--text-main); }
+    .notice-teal   { background: var(--accent-soft); border-color: var(--accent); color: var(--text-main); }
+    .notice-danger { background: var(--danger-soft); border-color: var(--danger); color: var(--text-main); }
+    .notice-indigo { background: var(--accent-2-soft); border-color: var(--accent-2); color: var(--text-main); }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-family: var(--font-secondary);
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-secondary);
+      font-size: 16px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    /* Chips */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .chip:hover, .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Drop Zone */
+    .drop-zone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px 20px;
+      text-align: center;
+      background: var(--bg-page);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .drop-icon { font-size: 24px; margin-bottom: 8px; }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Rule Box inside Lesson */
+    .rule-card {
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      background: var(--bg-surface);
+    }
+
+    .formula-box {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+      border: 1px dashed rgba(67, 56, 202, 0.35);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 10px 0;
+      word-break: break-word;
+    }
+
+    .example-item {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .example-en {
+      font-family: var(--font-secondary);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .example-uz {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mistake-box {
+      background: var(--danger-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .exception-box {
+      background: var(--amber-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-subtle);
+      font-family: var(--font-secondary);
+      font-weight: 700;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Chat Window */
+    .chat-shell {
+      display: flex;
+      flex-direction: column;
+      height: 460px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-page);
+      overflow: hidden;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 84%;
+      padding: 12px 15px;
+      border-radius: 16px;
+      font-size: 15px;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-ai {
+      align-self: flex-start;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+    }
+
+    /* Quiz Styling */
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-page);
+      cursor: pointer;
+      margin-bottom: 8px;
+      font-size: 15px;
+      transition: all var(--transition);
+    }
+
+    .quiz-option:hover { border-color: var(--accent); }
+    .quiz-option.selected { border-color: var(--accent-2); background: var(--accent-2-soft); }
+    .quiz-option.correct { border-color: var(--success); background: var(--success-soft); }
+    .quiz-option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+    /* Video Slide Stage */
+    .video-stage {
+      background: linear-gradient(145deg, #102420, #1D3557);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .video-stage h2 { color: #5EEAD4; }
+    .video-stage p { color: #F1F5F9; }
+
+    .slide-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Image Gallery & PDF Pages */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .preview-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-page);
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .preview-item img, .preview-item canvas {
+      width: 100%;
+      height: auto;
+      max-height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 22, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast {
+      background: #16302B;
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: var(--font-secondary);
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid #2DD4BF;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .toast.warn { border-left-color: #F59E0B; }
+    .toast.error { border-left-color: #F87171; }
+
+    /* Mobile Overlay */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 50;
+    }
+
+    .sidebar-overlay.open { display: block; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 820px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-area {
+        margin-left: 0;
+        width: 100%;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .content-wrap {
+        padding: 16px;
+      }
+      .topbar {
+        padding: 10px 14px;
+      }
+      .hide-sm {
+        display: none;
+      }
+      .msg {
+        max-width: 94%;
+      }
+    }
+
+    code.inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      background: var(--bg-subtle);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    pre.code-block {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 14px;
+      background: #10201D;
+      color: #D1FAE5;
+      padding: 14px;
+      border-radius: 12px;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .lesson-section-tag {
+      font-family: var(--font-secondary);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <div class="app-shell">
+    <!-- ========== SIDEBAR NAVIGATION ========== -->
+    <aside class="sidebar" id="sidebar" aria-label="Asosiy navigatsiya">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">TE</div>
+        <div class="brand-text">
+          <span class="brand-title">Teacher English</span>
+          <span class="brand-sub">Shaxsiy AI O‘qituvchi</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-btn active" data-page="home"><span class="nav-ico">🏠</span><span>Bosh sahifa (Home)</span></button>
+        <button class="nav-btn" data-page="new-lesson"><span class="nav-ico">✨</span><span>Yangi dars (New Lesson)</span></button>
+        <button class="nav-btn" data-page="upload-pdf"><span class="nav-ico">📄</span><span>PDF yuklash (Upload PDF)</span></button>
+        <button class="nav-btn" data-page="upload-image"><span class="nav-ico">🖼️</span><span>Rasm yuklash (Upload Image)</span></button>
+        <button class="nav-btn" data-page="lesson"><span class="nav-ico">📘</span><span>Darsni o‘rganish (Lesson)</span></button>
+        <button class="nav-btn" data-page="ai-teacher"><span class="nav-ico">💬</span><span>AI O‘qituvchi (AI Teacher)</span></button>
+        <button class="nav-btn" data-page="voice-lesson"><span class="nav-ico">🎧</span><span>Ovozli dars (Voice Lesson)</span></button>
+        <button class="nav-btn" data-page="video-lesson"><span class="nav-ico">🎬</span><span>Video dars (Video Lesson)</span></button>
+        <button class="nav-btn" data-page="practice"><span class="nav-ico">📝</span><span>Mashqlar (Practice)</span></button>
+        <button class="nav-btn" data-page="progress"><span class="nav-ico">📊</span><span>Natijalarim (My Progress)</span></button>
+        <button class="nav-btn" data-page="saved-lessons"><span class="nav-ico">🗂️</span><span>Saqlangan darslar</span></button>
+        <button class="nav-btn" data-page="settings"><span class="nav-ico">⚙️</span><span>Sozlamalar (Settings)</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill demo" id="sidebarModePill">
+          <span class="status-dot"></span>
+          <span id="sidebarModeText">Demo rejimi</span>
+        </div>
+        <div class="status-pill" style="background:rgba(255,255,255,0.08); color:#E2E8F0;" id="sidebarNetPill">
+          <span class="status-dot"></span>
+          <span id="sidebarNetText">Online holat</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+          <div class="topbar-title" id="topbarTitle">Bosh sahifa</div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="quickLevelBtn" title="Faol CEFR darajasi">Daraja: <strong id="topbarLevel">B1</strong></button>
+          <button class="icon-btn" id="themeToggle" title="Yorug‘ / Qorong‘i rejim">🌙 <span class="hide-sm">Mavzu</span></button>
+        </div>
+      </header>
+
+      <main class="content-wrap">
+        <!-- 1. HOME PAGE -->
+        <section class="page active" id="page-home">
+          <div class="hero-card">
+            <div class="badge" style="background:rgba(255,255,255,0.18); color:#fff; margin-bottom:10px;">
+              Shaxsiy Ingliz Tili Ta'lim Platformasi
+            </div>
+            <h1>Teacher English — sizning aqlli shaxsiy o‘qituvchingiz</h1>
+            <p>Mavzu nomini yozing, PDF darslik sahifasini yoki kitob suratini yuklang. Platforma avvalo materialingizni tahlil qilib, eng sodda o‘zbek tilida, tizimli yozma dars, hayotiy misollar va mashqlar tayyorlaydi.</p>
+            <div class="hero-actions">
+              <button class="btn btn-hero" data-goto="new-lesson">✨ Yangi dars boshlash</button>
+              <button class="btn btn-hero-outline" data-goto="upload-pdf">📄 PDF yuklash</button>
+              <button class="btn btn-hero-outline" data-goto="upload-image">🖼️ Rasm yuklash</button>
+            </div>
+          </div>
+
+          <div class="notice notice-amber" id="homeDemoBanner">
+            <strong>Eslatma (Demo rejimi):</strong> Hozirda platforma mahalliy demo va o‘rnatilgan 6 ta to‘liq grammatika darsi bilan ishlamoqda. PDF va rasmlardan matnni o‘qish (PDF.js/OCR) brauzerda bajariladi, ammo chuqur haqiqiy AI tahlili uchun <strong>Sozlamalar</strong> bo‘limida xavfsiz backend API manzilini ulashingiz kerak.
+          </div>
+
+          <div class="grid-4" style="margin-bottom:18px;">
+            <div class="stat-card">
+              <span class="stat-num" id="statLessonsDone">0</span>
+              <span class="stat-label">O‘rganilgan darslar</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="statQuizSolved">0</span>
+              <span class="stat-label">Yechilgan mashqlar</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="statAccuracy">0%</span>
+              <span class="stat-label">O‘rtacha aniqlik</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num" id="statSavedCount">6</span>
+              <span class="stat-label">Saqlangan darslar</span>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card hoverable" style="cursor:pointer;" data-goto="new-lesson">
+              <h3>✍️ Mavzu nomi yozish</h3>
+              <p>Present Perfect, Conditionals, Passive Voice yoki istalgan grammatika mavzusini kiriting.</p>
+              <span class="badge badge-teal">A1 – C2 moslashuv</span>
+            </div>
+            <div class="card hoverable" style="cursor:pointer;" data-goto="upload-pdf">
+              <h3>📄 PDF hujjat tahlili</h3>
+              <p>Darslik yoki grammatika qo‘llanmasidan PDF yuklang — sahifama-sahifa matn ajratiladi.</p>
+              <span class="badge badge-indigo">20 MB gacha</span>
+            </div>
+            <div class="card hoverable" style="cursor:pointer;" data-goto="upload-image">
+              <h3>🖼️ Rasm OCR tahlili</h3>
+              <p>Bir nechta JPG, JPEG yoki PNG rasmlarni yuklang — OCR orqali matn aniqlanadi.</p>
+              <span class="badge badge-amber">Sifat nazorati</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex-between" style="margin-bottom:10px;">
+              <h2>Tayyor chuqur darslar kutubxonasi</h2>
+              <button class="btn btn-secondary btn-sm" data-goto="saved-lessons">Barchasini ko‘rish</button>
+            </div>
+            <div class="grid-2" id="homeLibraryGrid"></div>
+          </div>
+        </section>
+
+        <!-- 2. NEW LESSON PAGE -->
+        <section class="page" id="page-new-lesson">
+          <div class="card">
+            <div class="lesson-section-tag">1-qadam: Material yuborish</div>
+            <h1>Yangi dars yaratish</h1>
+            <p>O‘rganmoqchi bo‘lgan mavzu nomini kiriting yoki tayyor mavzulardan birini tanlang. Agar PDF yoki rasm yuklagan bo‘lsangiz, undan ajratilgan matn avtomatik ulanadi.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="topicInput">Mavzu nomi</label>
+              <input class="input" id="topicInput" type="text" placeholder="Masalan: Present Perfect, Relative Clauses, Conditionals...">
+              <div class="chip-row" id="topicChips">
+                <button class="chip" data-topic="Present Perfect">Present Perfect</button>
+                <button class="chip" data-topic="Relative Clauses">Relative Clauses</button>
+                <button class="chip" data-topic="Word Formation">Word Formation</button>
+                <button class="chip" data-topic="Noun and Verb Differences">Noun and Verb Differences</button>
+                <button class="chip" data-topic="Conditionals">Conditionals</button>
+                <button class="chip" data-topic="Passive Voice">Passive Voice</button>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="levelSelect">CEFR darajangiz</label>
+                <select class="select" id="levelSelect">
+                  <option value="A1">A1 — Boshlang‘ich</option>
+                  <option value="A2">A2 — Asosiy</option>
+                  <option value="B1" selected>B1 — O‘rta</option>
+                  <option value="B2">B2 — Yuqori o‘rta</option>
+                  <option value="C1">C1 — Ilg‘or</option>
+                  <option value="C2">C2 — Mukammal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sourceTypeSelect">Asosiy manba turi</label>
+                <select class="select" id="sourceTypeSelect">
+                  <option value="topic">Faqat mavzu nomi</option>
+                  <option value="pasted">O‘zim kiritgan matn / qoidalar</option>
+                  <option value="pdf">Oxirgi yuklangan PDF matni</option>
+                  <option value="image">Oxirgi yuklangan rasm OCR matni</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="sourceNotesInput">Qo‘shimcha matn, kitobdagi qoidalar yoki noaniq savolingiz (ixtiyoriy)</label>
+              <textarea class="textarea" id="sourceNotesInput" placeholder="Agar darslikdan parcha, gaplar yoki tushunmagan misollaringiz bo‘lsa, bu yerga joylashtiring. AI avvalo aynan shu matnga sodiq qolib tahlil qiladi..."></textarea>
+            </div>
+
+            <div class="flex-between">
+              <div class="chip-row" style="margin:0;">
+                <button class="btn btn-secondary btn-sm" data-goto="upload-pdf">📄 PDF biriktirish</button>
+                <button class="btn btn-secondary btn-sm" data-goto="upload-image">🖼️ Rasm biriktirish</button>
+              </div>
+              <button class="btn btn-primary" id="generateLessonBtn">✨ Materialni tahlil qilib dars yaratish</button>
+            </div>
+
+            <div id="generateStatus" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="card">
+            <h3>Platformaning materialni tahlil qilish tartibi</h3>
+            <div class="grid-3" style="margin-top:10px;">
+              <div><strong>1–3. Qabul va o‘rganish:</strong> Material qabul qilinadi, matn ajratiladi va boshidan oxirigacha o‘rganiladi.</div>
+              <div><strong>4–6. Bog‘liqlik va xatolar:</strong> Qoidalar, bog‘liqlik, misollar va noaniq yoki xato joylar ajratiladi.</div>
+              <div><strong>7–9. Tizimli dars:</strong> Oddiy o‘zbek tilida qoida, formula, hayotiy misol va mashqlar tuziladi.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. UPLOAD PDF PAGE -->
+        <section class="page" id="page-upload-pdf">
+          <div class="card">
+            <div class="lesson-section-tag">PDF tahlil moduli</div>
+            <h1>PDF hujjat yuklash va sahifama-sahifa tahlil</h1>
+            <p>Grammatika kitobi, test yoki konspekt PDF faylini yuklang. Har bir sahifadan matn ajratiladi. Agar PDF skanerlangan (rasm shaklidagi) bo‘lsa, tizim buni aniqlab sizga OCR ishlatishni taklif qiladi.</p>
+
+            <div class="drop-zone" id="pdfDropZone">
+              <div class="drop-icon">📄</div>
+              <h3>PDF faylni shu yerga tashlang yoki bosing</h3>
+              <p class="meta">Maksimal hajm: 20 MB • Format: .pdf</p>
+              <input type="file" id="pdfFileInput" accept=".pdf,application/pdf" style="display:none;">
+            </div>
+
+            <div id="pdfErrorBox" style="margin-top:12px;"></div>
+            <div id="pdfProgressBox" style="display:none; margin-top:14px;">
+              <div class="flex-between">
+                <strong id="pdfProgressLabel">PDF tahlil qilinmoqda...</strong>
+                <span id="pdfProgressPct" class="meta">0%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="pdfProgressFill" style="width:0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="card" id="pdfResultCard" style="display:none;">
+            <div class="flex-between" style="margin-bottom:10px;">
+              <div>
+                <h2 id="pdfFileName">Hujjat</h2>
+                <span class="meta" id="pdfMetaInfo"></span>
+              </div>
+              <div class="chip-row" style="margin:0;">
+                <button class="btn btn-secondary btn-sm" id="pdfRunOcrBtn" style="display:none;">🔍 Skanerlangan sahifalarga OCR</button>
+                <button class="btn btn-primary btn-sm" id="pdfToLessonBtn">✨ Shu PDF asosida dars yaratish</button>
+              </div>
+            </div>
+
+            <div id="pdfWarningBox"></div>
+
+            <h4>Sahifalar ko‘rinishi</h4>
+            <div class="preview-grid" id="pdfPagesGrid"></div>
+
+            <div class="divider"></div>
+            <label class="form-label" for="pdfExtractedText">Ajratib olingan matn (tahrirlashingiz mumkin):</label>
+            <textarea class="textarea" id="pdfExtractedText" style="min-height:200px;"></textarea>
+          </div>
+        </section>
+
+        <!-- 4. UPLOAD IMAGE PAGE -->
+        <section class="page" id="page-upload-image">
+          <div class="card">
+            <div class="lesson-section-tag">Rasm va OCR moduli</div>
+            <h1>Rasm yoki darslik suratini yuklash</h1>
+            <p>Bir nechta JPG, JPEG yoki PNG rasmlarni yuklang. Har bir rasmning o‘lchami va sifati tekshiriladi; sifati past bo‘lsa ogohlantirish beriladi. OCR (Tesseract.js) orqali matn aniqlanadi.</p>
+
+            <div class="drop-zone" id="imgDropZone">
+              <div class="drop-icon">🖼️</div>
+              <h3>Bir yoki bir nechta rasmni tanlang</h3>
+              <p class="meta">Maksimal hajm: 10 MB (har bir rasm) • Formatlar: JPG, JPEG, PNG</p>
+              <input type="file" id="imgFileInput" accept="image/jpeg,image/png,image/jpg" multiple style="display:none;">
+            </div>
+
+            <div id="imgErrorBox" style="margin-top:12px;"></div>
+            <div id="imgQualityWarnings" style="margin-top:12px;"></div>
+
+            <div class="preview-grid" id="imgPreviewGrid"></div>
+
+            <div class="flex-between" style="margin-top:16px;">
+              <button class="btn btn-secondary" id="clearImagesBtn" style="display:none;">Tozalash</button>
+              <div class="chip-row" style="margin:0;">
+                <button class="btn btn-secondary" id="runOcrBtn" style="display:none;">🔍 OCR orqali matnni aniqlash</button>
+                <button class="btn btn-primary" id="imgToLessonBtn" style="display:none;">✨ Shu rasm asosida dars yaratish</button>
+              </div>
+            </div>
+
+            <div id="ocrProgressBox" style="display:none; margin-top:14px;">
+              <div class="flex-between">
+                <strong id="ocrProgressLabel">OCR jarayoni...</strong>
+                <span id="ocrProgressPct" class="meta">0%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="ocrProgressFill" style="width:0%;"></div></div>
+            </div>
+
+            <div id="ocrResultBox" style="display:none; margin-top:16px;">
+              <label class="form-label" for="ocrExtractedText">OCR natijasi (xato belgilarni tekshirib tahrirlashingiz mumkin):</label>
+              <textarea class="textarea" id="ocrExtractedText" style="min-height:180px;"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. LESSON PAGE -->
+        <section class="page" id="page-lesson">
+          <div id="lessonContainer"></div>
+        </section>
+
+        <!-- 6. AI TEACHER CHAT PAGE -->
+        <section class="page" id="page-ai-teacher">
+          <div class="card">
+            <div class="flex-between" style="margin-bottom:10px;">
+              <div>
+                <div class="lesson-section-tag">Interaktiv suhbat oynasi</div>
+                <h1>AI O‘qituvchi bilan suhbat</h1>
+                <span class="meta">Faol dars konteksti: <strong id="chatContextTopic">Present Perfect</strong> (<span id="chatContextLevel">B1</span>)</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="clearChatBtn">Suhbatni tozalash</button>
+            </div>
+
+            <div class="chip-row" id="chatQuickChips">
+              <button class="chip" data-prompt="Bu qoidani yana sodda tushuntir.">Sodda tushuntir</button>
+              <button class="chip" data-prompt="Nima uchun aynan shu zamon yoki qoida ishlatiladi?">Nima uchun ishlatiladi?</button>
+              <button class="chip" data-prompt="O‘xshash qoidalar orasidagi farq nimada?">Farqini tushuntir</button>
+              <button class="chip" data-prompt="Yana 10 ta hayotiy misol ber.">Yana 10 ta misol</button>
+              <button class="chip" data-prompt="Menga shu mavzudan kichik mashq ber.">Menga mashq ber</button>
+              <button class="chip" data-prompt="Men tushunmadim, boshqa usulda tushuntir.">Boshqa usulda tushuntir</button>
+            </div>
+
+            <div class="chat-shell">
+              <div class="chat-messages" id="chatMessages"></div>
+              <div class="chat-input-row">
+                <input class="input" id="chatInput" type="text" placeholder="Dars bo‘yicha istalgan savolingizni yozing...">
+                <button class="btn btn-primary" id="sendChatBtn">Yuborish</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. VOICE LESSON PAGE -->
+        <section class="page" id="page-voice-lesson">
+          <div class="card">
+            <div class="lesson-section-tag">Qo‘shimcha imkoniyat: og‘zaki tushuntirish</div>
+            <h1>Ovozli dars (Voice Lesson)</h1>
+            <p>Faol darsning asosiy tushuntirishini va inglizcha misollarini eshitib mashq qiling. Bu modul brauzeringizdagi Web Speech API (<code class="inline-code">speechSynthesis</code>) orqali ishlaydi.</p>
+
+            <div class="notice notice-teal" id="voiceCapabilityNotice">Ovozli tizim tekshirilmoqda...</div>
+
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div class="form-group">
+                <label class="form-label" for="voiceRateSelect">Tezlik (pauzali tinglash)</label>
+                <select class="select" id="voiceRateSelect">
+                  <option value="0.72">Sekin (0.72x — boshlang‘ich)</option>
+                  <option value="0.92" selected>O‘rtacha (0.92x — tavsiya)</option>
+                  <option value="1.12">Tez (1.12x — ilg‘or)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="voiceEnSelect">Inglizcha ovoz</label>
+                <select class="select" id="voiceEnSelect"></select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="voiceUzSelect">O‘zbekcha / zaxira ovoz</label>
+                <select class="select" id="voiceUzSelect"></select>
+              </div>
+            </div>
+
+            <div class="hero-actions" style="margin-top:0; margin-bottom:16px;">
+              <button class="btn btn-primary" id="voicePlayAllBtn">▶ To‘liq darsni tinglash</button>
+              <button class="btn btn-secondary" id="voicePauseBtn">⏸ Pauza</button>
+              <button class="btn btn-danger" id="voiceStopBtn">⏹ To‘xtatish</button>
+            </div>
+
+            <div id="voiceNowPlaying" class="meta" style="margin-bottom:12px;">Hozir ijro etilayotgan qism: —</div>
+            <div id="voiceSentencesList"></div>
+          </div>
+        </section>
+
+        <!-- 8. VIDEO LESSON PAGE -->
+        <section class="page" id="page-video-lesson">
+          <div class="card">
+            <div class="lesson-section-tag">Qo‘shimcha imkoniyat: video ssenariy va slaydlar</div>
+            <h1>Video dars studiyasi</h1>
+            <div class="notice notice-amber">
+              <strong>Shaffof eslatma:</strong> Hozircha tashqi video yaratish xizmati (MP4 render API) ulanmagan. Shu sababli platforma soxta video fayl ko‘rsatmaydi — buning o‘rniga mavzu bo‘yicha <strong>tayyor video dars ssenariysi va interaktiv slayd-taqdimot</strong> yaratadi (inglizcha talaffuz bilan sinxron ijro).
+            </div>
+
+            <div class="video-stage" id="videoStage">
+              <div>
+                <div class="flex-between" style="margin-bottom:12px;">
+                  <span class="badge" style="background:rgba(94,234,212,0.2); color:#5EEAD4;" id="slideBadge">Slayd 1 / 6</span>
+                  <span class="meta" style="color:#CBD5E1;" id="slideDuration">~20 soniya</span>
+                </div>
+                <h2 id="slideTitle">Mavzu nomi</h2>
+                <div id="slideBody" style="margin-top:10px;"></div>
+              </div>
+              <div style="margin-top:16px; border-top:1px solid rgba(255,255,255,0.16); padding-top:12px;">
+                <small style="color:#99F6E4; font-weight:700;">O‘zbekcha diktor matni:</small>
+                <p id="slideNarration" style="margin:4px 0 0; font-size:15px;"></p>
+              </div>
+            </div>
+
+            <div class="progress-track" style="margin-top:12px;">
+              <div class="progress-fill" id="slideProgressFill" style="width:16.6%;"></div>
+            </div>
+
+            <div class="slide-controls">
+              <div class="chip-row" style="margin:0;">
+                <button class="btn btn-secondary btn-sm" id="slidePrevBtn">◀ Oldingi</button>
+                <button class="btn btn-primary btn-sm" id="slidePlayBtn">▶ Avto-ijro</button>
+                <button class="btn btn-secondary btn-sm" id="slideNextBtn">Keyingi ▶</button>
+              </div>
+              <div class="chip-row" style="margin:0;">
+                <button class="btn btn-secondary btn-sm" id="slideSpeakBtn">🔊 Inglizcha o‘qish</button>
+                <button class="btn btn-secondary btn-sm" id="copyScriptBtn">📋 Ssenariyni nusxalash</button>
+                <button class="btn btn-secondary btn-sm" id="downloadScriptBtn">⬇ Ssenariy (.txt)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>To‘liq video ssenariysi</h3>
+            <div id="fullScriptList"></div>
+          </div>
+        </section>
+
+        <!-- 9. PRACTICE PAGE -->
+        <section class="page" id="page-practice">
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <div class="lesson-section-tag">Mavzuni mustahkamlash</div>
+                <h1>Mashqlar — <span id="practiceTopicTitle">Present Perfect</span></h1>
+                <span class="meta">10 ta asosiy mashq + 5 ta murakkabroq savol • Daraja: <strong id="practiceLevelBadge">B1</strong></span>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="resetPracticeBtn">Qaytadan boshlash</button>
+            </div>
+          </div>
+
+          <div id="practiceSummaryBox" style="display:none;"></div>
+
+          <div class="card">
+            <h2>1-qism: 10 ta asosiy mashq</h2>
+            <div id="basicQuizContainer"></div>
+          </div>
+
+          <div class="card">
+            <h2>2-qism: 5 ta murakkabroq savol</h2>
+            <div id="hardQuizContainer"></div>
+          </div>
+
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <strong>Natijalarni tekshiring</strong>
+                <div class="meta">Xato qilingan har bir savol o‘zbek tilida izohlanadi va qo‘shimcha mashq taklif etiladi.</div>
+              </div>
+              <button class="btn btn-primary" id="checkAllAnswersBtn">✅ Barcha javoblarni tekshirish</button>
+            </div>
+          </div>
+
+          <div class="card" id="adaptiveDrillCard" style="display:none;">
+            <h3>🎯 Moslashuvchan qo‘shimcha mashq</h3>
+            <p id="adaptiveDrillIntro"></p>
+            <div id="adaptiveDrillBody"></div>
+          </div>
+        </section>
+
+        <!-- 10. MY PROGRESS PAGE -->
+        <section class="page" id="page-progress">
+          <div class="card">
+            <div class="lesson-section-tag">Shaxsiy o‘sish tahlili</div>
+            <h1>Natijalarim va progress</h1>
+            <p>Barcha natijalar qurilmangizdagi <code class="inline-code">localStorage</code> xotirasida saqlanadi va offline holatda ham ko‘rinadi.</p>
+
+            <div class="grid-4" style="margin-top:14px;">
+              <div class="stat-card"><span class="stat-num" id="progCompleted">0</span><span class="stat-label">Tugallangan darslar</span></div>
+              <div class="stat-card"><span class="stat-num" id="progAttempts">0</span><span class="stat-label">Test urinishlari</span></div>
+              <div class="stat-card"><span class="stat-num" id="progAvgScore">0%</span><span class="stat-label">O‘rtacha ball</span></div>
+              <div class="stat-card"><span class="stat-num" id="progWeakCount">0</span><span class="stat-label">Takrorlash kerak</span></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <h3>Mavzular bo‘yicha o‘zlashtirish</h3>
+              <div id="topicMasteryBars" style="margin-top:12px;"></div>
+            </div>
+            <div class="card">
+              <h3>Zaif nuqtalar va tavsiyalar</h3>
+              <div id="weakAreasBox" style="margin-top:12px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Oxirgi faoliyat tarixi</h3>
+            <div id="activityLogBox" style="margin-top:10px;"></div>
+          </div>
+        </section>
+
+        <!-- 11. SAVED LESSONS PAGE -->
+        <section class="page" id="page-saved-lessons">
+          <div class="card">
+            <div class="flex-between" style="margin-bottom:12px;">
+              <div>
+                <div class="lesson-section-tag">Offline kutubxona</div>
+                <h1>Saqlangan darslar</h1>
+                <span class="meta">Saqlangan barcha darslarni internetsiz (offline) holatda ham o‘qishingiz mumkin.</span>
+              </div>
+              <button class="btn btn-primary btn-sm" data-goto="new-lesson">+ Yangi dars</button>
+            </div>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+              <input class="input" id="searchSavedInput" type="text" placeholder="Dars nomidan qidirish...">
+              <select class="select" id="filterSavedLevel">
+                <option value="ALL">Barcha darajalar (A1–C2)</option>
+                <option value="A1">A1</option><option value="A2">A2</option>
+                <option value="B1">B1</option><option value="B2">B2</option>
+                <option value="C1">C1</option><option value="C2">C2</option>
+              </select>
+            </div>
+
+            <div id="savedLessonsGrid" class="grid-2"></div>
+          </div>
+        </section>
+
+        <!-- 12. SETTINGS PAGE -->
+        <section class="page" id="page-settings">
+          <div class="card">
+            <div class="lesson-section-tag">Shrift va dizayn</div>
+            <h1>Sozlamalar</h1>
+
+            <div class="notice notice-amber">
+              <strong>Shrift haqida muhim xabar ("Magncta"):</strong> CSS qoidasida so‘ralgan <code class="inline-code">Lucida Calligraphy</code> va <code class="inline-code">Magncta</code> shriftlari ko‘rsatilgan. Biroq <strong>"Magncta"</strong> nomli shrift standart veb-registrlar va operatsion tizimlarda topilmadi (ehtimol <strong>"Magenta"</strong> shrifti nazarda tutilgan). Qurilmangizda mavjud bo‘lmagan hollarda <code class="inline-code">Magenta</code> va o‘qishga qulay <code class="inline-code">Georgia, serif</code> zaxira shriftlari ishlatiladi.
+            </div>
+
+            <div class="grid-2">
+              <div class="form-group">
+                <label class="form-label" for="settingBodyFont">Asosiy matn shrifti</label>
+                <select class="select" id="settingBodyFont">
+                  <option value="primary">Lucida Calligraphy (asosiy talab)</option>
+                  <option value="secondary">Magncta / Magenta / Georgia</option>
+                  <option value="ui">Qulay o‘qish (System UI zaxira)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="settingFontSize">Asosiy matn o‘lchami: <strong id="fontSizeReadout">16px</strong></label>
+                <input type="range" id="settingFontSize" min="14" max="18" step="1" value="16" style="width:100%; margin-top:8px;">
+                <small>Barcha matnlar 14–24 px oralig‘ida saqlanadi.</small>
+              </div>
+            </div>
+
+            <div class="flex-between" style="margin-top:8px;">
+              <span>Yorug‘ / Qorong‘i mavzu:</span>
+              <button class="btn btn-secondary btn-sm" id="settingThemeBtn">Mavzuni almashtirish</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="lesson-section-tag">AI API / Backend integratsiyasi</div>
+            <h2>Haqiqiy AI ulanishi (xavfsiz arxitektura)</h2>
+            <p>HTML fayl ichida maxfiy API kalitlarni ochiq saqlash <strong>xavfli</strong>. Shu sababli platforma faqat sizning xavfsiz backend serveringiz (proxy) URL manziliga ulanadi. Agar endpoint kiritilmagan bo‘lsa, tizim halol ravishda <strong>Demo rejimida</strong> ishlaydi.</p>
+
+            <div class="form-group">
+              <label class="form-label" for="settingAiMode">Ishlash rejimi</label>
+              <select class="select" id="settingAiMode">
+                <option value="demo">Demo rejimi (mahalliy tahlil va tayyor darslar)</option>
+                <option value="backend">Haqiqiy AI Backend / Proxy API</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="settingBackendUrl">Backend API Endpoint URL (ixtiyoriy, HTTPS)</label>
+              <input class="input" id="settingBackendUrl" type="url" placeholder="https://sizning-serveringiz.uz/api/teacher-english">
+              <small>API kalitingiz serverdagi <code class="inline-code">.env</code> faylida saqlanishi kerak, HTML ichida emas.</small>
+            </div>
+
+            <div class="chip-row">
+              <button class="btn btn-primary btn-sm" id="saveSettingsBtn">Sozlamalarni saqlash</button>
+              <button class="btn btn-secondary btn-sm" id="toggleBackendExampleBtn">Backend kod namunasini ko‘rish</button>
+            </div>
+
+            <div id="backendExampleBox" style="display:none; margin-top:12px;">
+              <p class="meta">Serveringiz quyidagi JSON so‘rovini qabul qilib, dars JSON obyektini qaytarishi kerak (<code class="inline-code">POST</code>):</p>
+              <pre class="code-block">// Request body sent from Teacher English.html
+{
+  "action": "generate_lesson" | "chat",
+  "topic": "Present Perfect",
+  "level": "B1",
+  "sourceType": "pdf" | "image" | "topic" | "pasted",
+  "sourceText": "...ajratilgan matn...",
+  "question": "...chat savoli..."
+}
+
+// Node.js Express proxy (API kalit faqat serverda!)
+app.post('/api/teacher-english', async (req, res) => {
+  // process.env.GEMINI_API_KEY yoki OPENAI_API_KEY ishlatiladi
+  // 1) req.body.sourceText ni tizimli o‘zbekcha dars JSON ga aylantiring
+  // 2) res.json({ lesson }) yoki res.json({ reply }) qaytaring
+});</pre>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Ma'lumotlarni boshqarish (Offline Backup)</h3>
+            <div class="chip-row">
+              <button class="btn btn-secondary btn-sm" id="exportDataBtn">⬇ Barcha ma'lumotlarni eksport (JSON)</button>
+              <button class="btn btn-danger btn-sm" id="resetAllDataBtn">🗑 Demo holatiga qaytarish</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (in-page, no alert/confirm) -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <h3 id="modalTitle">Tasdiqlash</h3>
+      <p id="modalMessage" style="margin:10px 0 18px;"></p>
+      <div class="flex-between" style="justify-content:flex-end;">
+        <button class="btn btn-secondary btn-sm" id="modalCancelBtn">Bekor qilish</button>
+        <button class="btn btn-danger btn-sm" id="modalConfirmBtn">Tasdiqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- External CDN Libraries for PDF.js & Tesseract OCR (graceful offline fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+
+  <script>
+    /* ============================================================
+       TEACHER ENGLISH — COMPLETE APPLICATION ENGINE
+       ============================================================ */
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'teacher_english_state_v1';
+      const MAX_PDF_BYTES = 20 * 1024 * 1024;
+      const MAX_IMG_BYTES = 10 * 1024 * 1024;
+
+      // ---------- 6 COMPLETE GROUNDED UZBEK GRAMMAR LESSONS ----------
+      const BUILTIN_LESSONS = [
+        {
+          id: 'present-perfect',
+          title: 'Present Perfect Tense',
+          level: 'B1',
+          sourceLabel: 'O‘rnatilgan darslik (Demo kutubxona)',
+          sourceFaithfulness: 'Bu dars platformaning tayyor o‘quv bazasidan olingan. O‘zingizning PDF/rasmingiz asosida o‘rganish uchun yangi material yuklashingiz mumkin.',
+          warnings: [],
+          intro: {
+            about: 'Present Perfect (Hozirgi tugallangan zamon) — o‘tmishda boshlangan yoki sodir bo‘lgan, lekin natijasi hozirgi payt bilan bog‘liq bo‘lgan ish-harakatlarni ifodalaydi.',
+            why: 'O‘zbek tilida bunday alohida zamon ko‘pincha oddiy o‘tgan zamon ("qildim", "ko‘rdim") bilan beriladi. Ingliz tilida esa natija hozir muhim bo‘lsa, aynan Present Perfect tanlanadi.',
+            where: 'Yangiliklar, CV/rezume, ish intervyulari, IELTS Speaking (Part 1–3) va kundalik suhbatlarda eng ko‘p ishlatiladigan zamonlardan biri.',
+            daily: 'Masalan, "Kalitimni yo‘qotib qo‘ydim" (hozir uyga kira olmayapman) yoki "Men bu filmni ko‘rganman" (tajribam bor) degan gaplarda qo‘llaniladi.'
+          },
+          rules: [
+            {
+              name: '1. Asosiy tuzilish (Darak, inkor va so‘roq)',
+              explanation: 'Ega + have/has + fe’lning uchinchi shakli (V3 / Past Participle). I, you, we, they bilan "have", he, she, it bilan "has" ishlatiladi.',
+              formula: '(+) S + have/has + V3  |  (-) S + haven’t/hasn’t + V3  |  (?) Have/Has + S + V3?',
+              why: 'Harakatning qachon bo‘lgani emas, balki hozirgi holat/tajriba muhim bo‘lgani uchun "have" (ega bo‘lmoq) yordamchi fe’li natijaga egalikni bildiradi.',
+              examples: [
+                { en: 'I have finished my homework.', uz: 'Men uy vazifamni tugatib bo‘ldim (natija: hozir bo‘shman).' },
+                { en: 'She has never visited London.', uz: 'U hech qachon Londonga bormagan (hayotiy tajriba).' }
+              ],
+              mistake: 'Xato: "I have finish my work." — To‘g‘ri: "I have finished my work." (V1 emas, V3 kerak).',
+              exception: 'Noto‘g‘ri fe’llar (go → gone, write → written, see → seen) lug‘atdan yodlanadi.'
+            },
+            {
+              name: '2. Signal so‘zlar: already, just, yet, ever, never',
+              explanation: '"Just" (hozirgina), "already" (allaqachon) darak gaplarda, "yet" (hali/allaqachon) inkor va so‘roq gap oxirida, "ever/never" tajriba haqida gapirganda ishlatiladi.',
+              formula: 'S + have/has + just/already/never + V3  |  Have + S + V3 + yet?',
+              why: 'Bu so‘zlar harakatning hozirgi nuqta bilan qanchalik yaqin bog‘liqligini ko‘rsatadi.',
+              examples: [
+                { en: 'Have you eaten lunch yet?', uz: 'Tushlik qilib bo‘ldingizmi?' },
+                { en: 'They have just arrived at the station.', uz: 'Ular hozirgina bekatga yetib kelishdi.' }
+              ],
+              mistake: 'Xato: "I didn’t finish it yet." (Britaniya inglizchasida) — To‘g‘ri: "I haven’t finished it yet."',
+              exception: 'Amerika inglizchasida og‘zaki nutqda "Did you eat yet?" ham uchrashi mumkin.'
+            },
+            {
+              name: '3. Since va For farqi',
+              explanation: '"Since" — aniq boshlanish nuqtasini (2020, Monday, yesterday), "for" — davomiylikni (3 years, two hours, a long time) bildiradi.',
+              formula: 'S + have/has + V3 + for (muddat) / since (boshlanish nuqtasi)',
+              why: 'O‘tmishda boshlanib hozirgacha davom etayotgan holatning vaqt chegarasini aniq belgilash uchun kerak.',
+              examples: [
+                { en: 'I have lived in Tashkent since 2019.', uz: 'Men 2019-yildan beri Toshkentda yashayman.' },
+                { en: 'We have known each other for five years.', uz: 'Biz bir-birimizni besh yildan beri taniymiz.' }
+              ],
+              mistake: 'Xato: "I am living here since 2019." — To‘g‘ri: "I have lived / have been living here since 2019."',
+              exception: 'Aniq o‘tmish vaqti (yesterday, last year, in 2010 — "since" siz) bilan Present Perfect ISHLATILMAYDI.'
+            }
+          ],
+          lifeExamples: [
+            { cat: 'Kundalik hayot', en: 'I have lost my phone, can you call it?', uz: 'Telefonimni yo‘qotib qo‘ydim, qo‘ng‘iroq qila olasizmi?' },
+            { cat: 'Universitet', en: 'Our professor has uploaded the exam results.', uz: 'Professorimiz imtihon natijalarini yuklab qo‘ydi.' },
+            { cat: 'Oila', en: 'My parents have been married for 25 years.', uz: 'Ota-onam 25 yildan beri birga yashab kelishadi.' },
+            { cat: 'Ta’lim', en: 'She has learned over 500 new English words this month.', uz: 'U bu oy 500 dan ortiq yangi inglizcha so‘z o‘rgandi.' },
+            { cat: 'Ish', en: 'We have already sent the contract to the client.', uz: 'Biz shartnomani mijozga allaqachon yubordik.' },
+            { cat: 'IELTS', en: 'Technology has dramatically changed the way people communicate.', uz: 'Texnologiya odamlarning muloqot qilish usulini tubdan o‘zgartirdi.' }
+          ],
+          comparison: {
+            title: 'Present Perfect va Past Simple farqi',
+            headers: ['Xususiyat', 'Present Perfect', 'Past Simple'],
+            rows: [
+              ['Vaqt', 'Noaniq yoki tugamagan (today, this week, ever)', 'Aniq tugagan (yesterday, last week, in 2018)'],
+              ['Formula', 'have/has + V3', 'V2 / did + V1'],
+              ['Asosiy e’tibor', 'Hozirgi natija va tajriba', 'O‘tmishdagi fakt va vaqt'],
+              ['Misol', 'I have visited Samarqand. (tajriba)', 'I visited Samarqand last summer. (vaqti aniq)']
+            ]
+          },
+          summary: 'Present Perfect o‘tmish va hozirgi zamon o‘rtasidagi ko‘prikdir. Qachonki "qachon?" savoli emas, "natijasi nima?" yoki "tajriba bormi?" muhim bo‘lsa, have/has + V3 ishlating.',
+          keyTakeaways: [
+            'He/she/it + has + V3; qolgan egalar + have + V3.',
+            'Yesterday, ago, last year bilan Present Perfect ishlatilmaydi.',
+            'Since = boshlanish nuqtasi; For = vaqt davomiyligi.'
+          ],
+          quizBasic: [
+            { q: 'She ___ her keys, so she cannot open the door.', opts: ['lost', 'has lost', 'have lost', 'losing'], ans: 1, exp: 'Natija hozirga bog‘liq (eshikni ocha olmayapti) va ega "She" bo‘lgani uchun "has lost" ishlatiladi.' },
+            { q: 'We have lived in this city ___ 2018.', opts: ['for', 'since', 'ago', 'in'], ans: 1, exp: '"2018" aniq boshlanish nuqtasi bo‘lgani uchun "since" tanlanadi.' },
+            { q: 'Have you finished the report ___?', opts: ['already', 'just', 'yet', 'never'], ans: 2, exp: 'So‘roq gap oxirida "hali/allaqachon" ma’nosida "yet" ishlatiladi.' },
+            { q: 'They ___ to Turkey twice.', opts: ['have been', 'has been', 'were been', 'are been'], ans: 0, exp: '"They" bilan "have been" ishlatiladi (borib qaytish tajribasi).' },
+            { q: 'I ___ him for three months.', opts: ['didn’t see', 'haven’t seen', 'don’t see', 'am not seeing'], ans: 1, exp: '"For three months" davomiylikni bildirgani uchun Present Perfect inkor shakli kerak.' },
+            { q: 'My brother has ___ bought a new bicycle.', opts: ['yet', 'ever', 'just', 'ago'], ans: 2, exp: 'Darak gapda have/has va V3 o‘rtasida "just" (hozirgina) ishlatiladi.' },
+            { q: '___ you ever eaten Japanese food?', opts: ['Did', 'Do', 'Have', 'Has'], ans: 2, exp: '"Ever" bilan hayotiy tajriba so‘ralganda "Have you ever + V3?" ishlatiladi.' },
+            { q: 'He has worked here ___ five years.', opts: ['since', 'for', 'from', 'at'], ans: 1, exp: '"Five years" davomiylik (muddat) bo‘lgani uchun "for" kerak.' },
+            { q: 'The train has already ___.', opts: ['leave', 'left', 'leaving', 'leaved'], ans: 1, exp: '"Leave" noto‘g‘ri fe’l, uning V3 shakli — "left".' },
+            { q: 'She has ___ read that book.', opts: ['never', 'yet', 'ago', 'last'], ans: 0, exp: 'Darak shakldagi gapga inkor tajriba ma’nosini "never" beradi.' }
+          ],
+          quizHard: [
+            { q: 'Qaysi gap grammatik jihatdan TO‘G‘RI?', opts: ['I have seen him yesterday.', 'I saw him yesterday.', 'I have see him yesterday.', 'I did seen him yesterday.'], ans: 1, exp: '"Yesterday" aniq tugagan o‘tmish vaqti, shuning uchun Past Simple ("I saw") bo‘lishi shart.' },
+            { q: '"He has gone to Dubai" va "He has been to Dubai" farqi nima?', opts: ['Farqi yo‘q', 'Birinchisida u hozir Dubayda; ikkinchisida borib qaytgan', 'Birinchisi o‘tmish; ikkinchisi kelajak', 'Ikkinchisi noto‘g‘ri'], ans: 1, exp: '"Has gone" — ketgan va hali qaytmagan; "has been" — borib tajriba orttirib qaytgan.' },
+            { q: 'IELTS gapini to‘ldiring: "Over the past decade, online learning ___ very popular."', opts: ['became', 'has become', 'becomes', 'is becoming last year'], ans: 1, exp: '"Over the past decade" hozirgacha davom etayotgan davrni bildiradi, shuning uchun Present Perfect.' },
+            { q: 'Xato gapni toping:', opts: ['How long have you known Ali?', 'We have met in 2021.', 'She hasn’t replied yet.', 'Have they ever tried skiing?'], ans: 1, exp: '"In 2021" aniq o‘tgan yil, shuning uchun "We met in 2021" deyish kerak.' },
+            { q: '"This is the first time I ___ a car."', opts: ['drive', 'drove', 'have driven', 'am driving'], ans: 2, exp: '"It/This is the first/second time..." iborasidan keyin odatda Present Perfect (have driven) ishlatiladi.' }
+          ]
+        },
+        {
+          id: 'relative-clauses',
+          title: 'Relative Clauses',
+          level: 'B1',
+          sourceLabel: 'O‘rnatilgan darslik (Demo kutubxona)',
+          sourceFaithfulness: 'Bu dars platformaning tayyor o‘quv bazasidan olingan.',
+          warnings: [],
+          intro: {
+            about: 'Relative Clauses (Aniqlovchi ergash gaplar) — ot (shaxs, narsa, joy yoki vaqt) haqida qo‘shimcha ma’lumot beruvchi gap bo‘laklaridir.',
+            why: 'Ikki qisqa gapni bitta chiroyli va akademik gapga birlashtirish imkonini beradi. IELTS Writing va Speaking ballini oshirishda juda muhim.',
+            where: 'Ta’riflar berishda, insholarda, rasmiy xatlarda va odamlar/narsalarni tasvirlashda ishlatiladi.',
+            daily: '"Kecha men ko‘rgan yigit" yoki "Men o‘qiyotgan universitet" kabi birikmalarni ingliz tilida tabiiy aytishga yordam beradi.'
+          },
+          rules: [
+            {
+              name: '1. Asosiy nisbiy olmoshlar: who, which, that, whose, where, when',
+              explanation: 'Who (shaxs), which (narsa/hayvon), that (shaxs yoki narsa — defining clause), whose (egalik), where (joy), when (vaqt).',
+              formula: 'Ot + [who / which / that / whose / where / when] + izohlovchi gap',
+              why: 'Gapdagi "qaysi?" degan savolga aniq javob beradi va takrorlanishni yo‘qotadi.',
+              examples: [
+                { en: 'The teacher who helped me is from Bukhara.', uz: 'Menga yordam bergan o‘qituvchi Buxorodan.' },
+                { en: 'That is the house where I grew up.', uz: 'Bu men ulg‘aygan uy.' }
+              ],
+              mistake: 'Xato: "The man which called me..." — To‘g‘ri: "The man who/that called me..."',
+              exception: 'Shaxs haqida gapirganda "which" emas, "who" yoki "that" ishlatiladi.'
+            },
+            {
+              name: '2. Defining vs Non-defining Relative Clauses',
+              explanation: 'Defining (aniqlovchi) qism vergulsiz yoziladi va gap ma’nosiga juda zarur. Non-defining (qo‘shimcha ma’lumot) esa ikki tomondan vergul bilan ajratiladi va tushirib qoldirilsa ham asosiy ma’no buzilmaydi.',
+              formula: 'Non-defining: Ega, who/which ..., fe’l  (THAT ishlatilmaydi!)',
+              why: 'O‘quvchi qaysi ma’lumot muhim, qaysinisi shunchaki qo‘shimcha ekanini vergul orqali darhol anglaydi.',
+              examples: [
+                { en: 'My phone, which I bought yesterday, is already broken.', uz: 'Kecha sotib olgan telefonim allaqachon buzilib qoldi.' },
+                { en: 'Students who study regularly pass easily.', uz: 'Muntazam o‘qiydigan talabalar oson o‘tishadi.' }
+              ],
+              mistake: 'Xato: "My sister, that lives in London, is a doctor." — To‘g‘ri: "My sister, who lives in London, is a doctor."',
+              exception: 'Verguldan keyin (non-defining) "that" HECH QACHON ishlatilmaydi.'
+            }
+          ],
+          lifeExamples: [
+            { cat: 'Kundalik hayot', en: 'I lost the bag that you gave me.', uz: 'Sen menga bergan sumkani yo‘qotib qo‘ydim.' },
+            { cat: 'Universitet', en: 'The student whose essay won the prize is my friend.', uz: 'Inshosi mukofot yutgan talaba mening do‘stim.' },
+            { cat: 'Oila', en: 'My grandmother, who is 78, still bakes bread.', uz: '78 yoshdagi buvim hali ham non yopadilar.' },
+            { cat: 'Ta’lim', en: 'This is a method which improves memory fast.', uz: 'Bu xotirani tez yaxshilaydigan usul.' },
+            { cat: 'Ish', en: 'We need someone who speaks fluent English.', uz: 'Bizga ingliz tilida ravon gapiradigan odam kerak.' },
+            { cat: 'IELTS', en: 'Cities which invest in public transport have less traffic.', uz: 'Jamoat transportiga sarmoya kiritadigan shaharlarda tirbandlik kam bo‘ladi.' }
+          ],
+          comparison: {
+            title: 'Defining va Non-defining farqi',
+            headers: ['Belgi', 'Defining Clause', 'Non-defining Clause'],
+            rows: [
+              ['Vergul', 'Ishlatilmaydi', 'Ikki tomondan vergul bilan ajratiladi'],
+              ['"that" olmoshi', 'Ishlatish mumkin', 'ISHLATISH MUMKIN EMAS'],
+              ['Tushirib qoldirish', 'Gap ma’nosi o‘zgaradi/noaniq bo‘ladi', 'Asosiy ma’no saqlanib qoladi']
+            ]
+          },
+          summary: 'Relative clauses ikkita oddiy gapni bog‘lab, nutqingizni boy va ravon qiladi. Eng muhim qoida: verguldan keyin "that" ishlatmang.',
+          keyTakeaways: [
+            'Shaxs = who; narsa = which; egalik = whose; joy = where.',
+            'Vergulli (non-defining) qismda "that" taqiqlanadi.',
+            'Obyekt bo‘lib kelgan who/which/that defining gaplarda tushirib qoldirilishi mumkin.'
+          ],
+          quizBasic: [
+            { q: 'The woman ___ lives next door is a nurse.', opts: ['which', 'who', 'where', 'whose'], ans: 1, exp: 'Shaxs (the woman) uchun "who" ishlatiladi.' },
+            { q: 'This is the laptop ___ I bought last week.', opts: ['who', 'where', 'which', 'whose'], ans: 2, exp: 'Narsa (laptop) uchun "which" yoki "that" ishlatiladi.' },
+            { q: 'That is the boy ___ father is a pilot.', opts: ['who', 'whose', 'which', 'where'], ans: 1, exp: 'Egalik ("otasi uchuvchi bo‘lgan bola") uchun "whose" kerak.' },
+            { q: 'The cafe ___ we met is closed now.', opts: ['when', 'where', 'who', 'whose'], ans: 1, exp: 'Joy (the cafe) uchun "where" ishlatiladi.' },
+            { q: 'I still remember the day ___ I passed IELTS.', opts: ['where', 'whose', 'when', 'who'], ans: 2, exp: 'Vaqt (the day) uchun "when" ishlatiladi.' },
+            { q: 'My brother, ___ works in IT, moved to Tashkent.', opts: ['that', 'who', 'which', 'where'], ans: 1, exp: 'Verguldan keyin shaxs uchun faqat "who" ishlatiladi ("that" emas).' },
+            { q: 'Books ___ teach history are interesting.', opts: ['who', 'whose', 'that', 'where'], ans: 2, exp: 'Vergulsiz defining gapda narsa uchun "that" yoki "which" to‘g‘ri.' },
+            { q: 'The city ___ I was born is very green.', opts: ['which', 'where', 'who', 'when'], ans: 1, exp: 'Ichida tug‘ilgan joy bo‘lgani uchun "where".' },
+            { q: 'Do you know the girl ___ bag is red?', opts: ['who', 'whose', 'that', 'which'], ans: 1, exp: 'Egalik ma’nosida "whose".' },
+            { q: 'The film ___ we watched was amazing.', opts: ['who', 'where', 'whose', 'which'], ans: 3, exp: 'Narsa (film) uchun "which".' }
+          ],
+          quizHard: [
+            { q: 'Qaysi gap TO‘G‘RI?', opts: ['Samarkand, that is very old, is famous.', 'Samarkand, which is very old, is famous.', 'Samarkand, who is very old, is famous.', 'Samarkand which is very old is famous.'], ans: 1, exp: 'Atoqli ot (Samarkand) haqida qo‘shimcha ma’lumot vergulli va "which" bilan beriladi.' },
+            { q: 'Qaysi gapda olmoshni tushirib qoldirish mumkin?', opts: ['The book which is on the table is mine.', 'The book which I read was great.', 'My car, which is blue, is fast.', 'The man who called me is here.'], ans: 1, exp: 'Olmoshdan keyin yangi ega ("I") kelganda defining gapda uni tushirib qoldirish mumkin.' },
+            { q: '"He failed the exam, ___ surprised everyone."', opts: ['that', 'who', 'which', 'what'], ans: 2, exp: 'Butun bir oldingi gapga ishora qilganda verguldan keyin "which" ishlatiladi.' },
+            { q: '"The hotel ___ we stayed had a pool."', opts: ['where', 'which', 'whose', 'who'], ans: 0, exp: '"Stay in/at a hotel" → joy sifatida "where" ishlatiladi.' },
+            { q: '"People ___ English is strong get better jobs."', opts: ['who', 'whose', 'which', 'whom'], ans: 1, exp: 'Ularning ingliz tili → egalik "whose".' }
+          ]
+        },
+        {
+          id: 'word-formation',
+          title: 'Word Formation',
+          level: 'B2',
+          sourceLabel: 'O‘rnatilgan darslik (Demo kutubxona)',
+          sourceFaithfulness: 'Bu dars platformaning tayyor o‘quv bazasidan olingan.',
+          warnings: [],
+          intro: {
+            about: 'Word Formation — prefiks (old qo‘shimcha) va suffikslar (orqa qo‘shimcha) yordamida bir so‘zdan ot, sifat, fe’l yoki ravish yasash usulidir.',
+            why: 'Bitta asos so‘zni bilgan holda 4–6 ta yangi so‘z turkumini bemalol yaratish va lug‘at boyligini tez oshirish mumkin.',
+            where: 'Reading paytida notanish so‘zni tushunishda, IELTS Writing lug‘at xilma-xilligida va FCE/CAE testlarida.',
+            daily: 'Masalan, "help" (yordam/yordam bermoq) → "helpful" (foydali), "helpless" (ojiz), "helper" (yordamchi).'
+          },
+          rules: [
+            {
+              name: '1. Inkor prefikslari: un-, in-, im-, il-, ir-, dis-',
+              explanation: 'Sifat yoki fe’lning ma’nosini qarama-qarshisiga aylantiradi.',
+              formula: 'un- (happy→unhappy) | im- (possible→impossible) | ir- (regular→irregular) | il- (legal→illegal)',
+              why: 'Gapni "not" bilan uzaytirmasdan ixcham va tabiiy inkor ma’no berish uchun.',
+              examples: [
+                { en: 'It is impossible to finish everything in one hour.', uz: 'Hamma narsani bir soatda tugatish imkonsiz.' },
+                { en: 'She disagreed with the decision.', uz: 'U qarorga rozi bo‘lmadi.' }
+              ],
+              mistake: 'Xato: "unpossible" — To‘g‘ri: "impossible" (p/m/b bilan boshlanadigan so‘zlarda odatda im-).',
+              exception: '"Unpleasant" va "unbelievable" kabi so‘zlar "p/b" bilan boshlansa ham "un-" oladi.'
+            },
+            {
+              name: '2. So‘z turkumini o‘zgartiruvchi suffikslar',
+              explanation: 'Ot (-tion, -ment, -ness, -ity), sifat (-ful, -less, -able, -ous, -ive), ravish (-ly), fe’l (-ize, -ify, -en).',
+              formula: 'decide (V) → decision (N) → decisive (Adj) → decisively (Adv)',
+              why: 'Gapdagi sintaktik o‘ringa (ega, aniqlovchi, hol) qarab to‘g‘ri so‘z shaklini tanlash uchun.',
+              examples: [
+                { en: 'Education is the key to success.', uz: 'Ta’lim — muvaffaqiyat kaliti.' },
+                { en: 'He answered carefully.', uz: 'U ehtiyotkorlik bilan javob berdi.' }
+              ],
+              mistake: 'Xato: "She speaks very goodly." — To‘g‘ri: "She speaks very well."',
+              exception: '"Good" ning ravishi "well"; "fast" va "hard" ham sifat, ham ravish sifatida o‘zgarmaydi.'
+            }
+          ],
+          lifeExamples: [
+            { cat: 'Kundalik hayot', en: 'Thank you, your advice was really helpful.', uz: 'Rahmat, maslahatingiz juda foydali bo‘ldi.' },
+            { cat: 'Universitet', en: 'Regular attendance is very important.', uz: 'Muntazam qatnashish juda muhim.' },
+            { cat: 'Oila', en: 'Happiness comes from spending time with family.', uz: 'Baxt oila bilan vaqt o‘tkazishdan keladi.' },
+            { cat: 'Ta’lim', en: 'Practice makes your speaking more confident.', uz: 'Amaliyot nutqingizni ishonchliroq qiladi.' },
+            { cat: 'Ish', en: 'The manager gave a clear explanation.', uz: 'Menejer aniq tushuntirish berdi.' },
+            { cat: 'IELTS', en: 'Environmental pollution is a global responsibility.', uz: 'Atrof-muhit ifloslanishi — global mas’uliyat.' }
+          ],
+          comparison: {
+            title: 'Asosiy suffikslar jadvali',
+            headers: ['So‘z turkumi', 'Keng tarqalgan suffikslar', 'Misol'],
+            rows: [
+              ['Ot (Noun)', '-tion, -ment, -ness, -ity, -er', 'development, kindness'],
+              ['Sifat (Adjective)', '-ful, -less, -able, -ous, -ive', 'creative, comfortable'],
+              ['Ravish (Adverb)', '-ly', 'quickly, successfully'],
+              ['Fe’l (Verb)', '-ize, -ify, -en', 'modernize, simplify']
+            ]
+          },
+          summary: 'So‘z yasashda avvalo gapda qaysi turkum (ot, sifat, fe’l, ravish) kerakligini aniqlang, so‘ng mos suffiks yoki inkor prefiks qo‘shing.',
+          keyTakeaways: [
+            'Old qo‘shimcha (prefix) odatda ma’noni o‘zgartiradi.',
+            'Orqa qo‘shimcha (suffix) odatda so‘z turkumini o‘zgartiradi.',
+            'Artikl/sifatdan keyin ot, fe’ldan keyin ravish keladi.'
+          ],
+          quizBasic: [
+            { q: 'I need your ___ to finish this project. (HELP)', opts: ['helpful', 'help', 'helpless', 'helped'], ans: 1, exp: '"Your" dan keyin ot kerak — "help".' },
+            { q: 'This chair is very ___. (COMFORT)', opts: ['comfort', 'comfortable', 'comfortably', 'comforting'], ans: 1, exp: '"Very" dan keyin sifat kerak — "comfortable".' },
+            { q: 'His answer was completely ___. (CORRECT — inkor)', opts: ['uncorrect', 'incorrect', 'discorrect', 'imcorrect'], ans: 1, exp: '"Correct" so‘zining inkori "incorrect".' },
+            { q: 'She drives very ___. (CARE)', opts: ['care', 'careful', 'carefully', 'careless'], ans: 2, exp: 'Harakatni ("drives") ta’riflash uchun ravish — "carefully".' },
+            { q: 'The ___ of the app took six months. (DEVELOP)', opts: ['develop', 'developer', 'development', 'developing'], ans: 2, exp: '"The ___ of" tuzilmasida ot — "development".' },
+            { q: 'It is ___ to park here without a ticket. (LEGAL — inkor)', opts: ['unlegal', 'illegal', 'inlegal', 'irlegal'], ans: 1, exp: '"L" bilan boshlangan so‘zlarda ko‘pincha "il-" ishlatiladi.' },
+            { q: 'He is a very ___ artist. (CREATE)', opts: ['create', 'creation', 'creative', 'creatively'], ans: 2, exp: 'Otdan ("artist") oldin sifat — "creative".' },
+            { q: 'We should ___ this process. (SIMPLE)', opts: ['simple', 'simply', 'simplify', 'simplicity'], ans: 2, exp: '"Should" dan keyin fe’l kerak — "simplify".' },
+            { q: 'Their ___ lasted for 20 years. (FRIEND)', opts: ['friendly', 'friendship', 'friendless', 'friends'], ans: 1, exp: 'Do‘stlik (ot) — "friendship".' },
+            { q: 'He made a fast ___. (DECIDE)', opts: ['decide', 'decisive', 'decision', 'deciding'], ans: 2, exp: 'Sifatdan ("fast") keyin ot — "decision".' }
+          ],
+          quizHard: [
+            { q: '"Economic" va "economical" farqi nimada?', opts: ['Farqi yo‘q', 'Economic = iqtisodga oid; economical = tejamkor', 'Ikkinchisi ot', 'Birinchisi ravish'], ans: 1, exp: '"Economic growth" (iqtisodiy o‘sish), "economical car" (yoqilg‘i tejaydigan mashina).' },
+            { q: 'Qaysi inkor shakli NOTO‘G‘RI?', opts: ['irresponsible', 'impatient', 'unpolite', 'dishonest'], ans: 2, exp: 'To‘g‘ri shakli — "impolite" ("unpolite" emas).' },
+            { q: 'Choose the right form: "The film was so ___ that I fell asleep."', opts: ['bored', 'boring', 'bore', 'boredom'], ans: 1, exp: 'Taassurot uyg‘otuvchi narsa uchun "-ing" sifat (boring).' },
+            { q: '"Success" so‘zining fe’l shakli:', opts: ['successful', 'succeed', 'succession', 'successfully'], ans: 1, exp: 'Muvaffaqiyatga erishmoq fe’li — "succeed".' },
+            { q: '"Notice" so‘zidan sifat yasang:', opts: ['noticeably', 'noticeable', 'noticingly', 'noticeness'], ans: 1, exp: 'Sezilarli sifat — "noticeable".' }
+          ]
+        },
+        {
+          id: 'noun-verb-diff',
+          title: 'Noun and Verb Differences',
+          level: 'A2',
+          sourceLabel: 'O‘rnatilgan darslik (Demo kutubxona)',
+          sourceFaithfulness: 'Bu dars platformaning tayyor o‘quv bazasidan olingan.',
+          warnings: [],
+          intro: {
+            about: 'Ingliz tilida bir xil yoki deyarli bir xil yozilib, ham ot (Noun), ham fe’l (Verb) bo‘lib keladigan so‘zlar juda ko‘p.',
+            why: 'Talaffuzdagi urg‘u (stress) yoki imlodagi kichik farq (advice / advise, practice / practise) gap ma’nosini butunlay o‘zgartirishi mumkin.',
+            where: 'Rasmiy yozishmalarda, IELTS Listening/Speaking da va kundalik suhbatlarda.',
+            daily: '"I need some advice" (ot) va "I advise you to rest" (fe’l) — ikkalasini adashtirmaslik kerak.'
+          },
+          rules: [
+            {
+              name: '1. Imlo farqli juftliklar: advice/advise, practice/practise, effect/affect',
+              explanation: 'Ko‘pincha "-ce" bilan tugagani ot, "-se" bilan tugagani fe’l bo‘ladi (Britaniya inglizchasida).',
+              formula: 'advice (ot) vs advise (fe’l) | effect (ot) vs affect (fe’l)',
+              why: 'Gapdagi vazifasiga qarab to‘g‘ri imlo va talaffuzni tanlash yozma savodxonlikni oshiradi.',
+              examples: [
+                { en: 'My teacher gave me good advice.', uz: 'O‘qituvchim menga yaxshi maslahat berdi (ot).' },
+                { en: 'She advised me to read every day.', uz: 'U menga har kuni o‘qishni maslahat berdi (fe’l).' }
+              ],
+              mistake: 'Xato: "Can you give me an advise?" — To‘g‘ri: "Can you give me some advice?" (advice sanalmaydigan ot).',
+              exception: 'Amerika inglizchasida "practice" ham ot, ham fe’l uchun ishlatiladi.'
+            },
+            {
+              name: '2. Urg‘u (Stress) farqi: REcord vs reCORD',
+              explanation: 'Ikki bo‘g‘inli ko‘plab so‘zlarda urg‘u 1-bo‘g‘inga tushsa ot, 2-bo‘g‘inga tushsa fe’l bo‘ladi.',
+              formula: 'REcord (ot) / reCORD (fe’l) | PREsent (ot) / preSENT (fe’l) | INcrease (ot) / inCREASE (fe’l)',
+              why: 'Inglizcha talaffuzda urg‘uni to‘g‘ri qo‘yish tinglovchiga so‘z turkumini darhol bildiradi.',
+              examples: [
+                { en: 'We saw a big INcrease in sales.', uz: 'Sotuvlarda katta o‘sishni ko‘rdik (ot).' },
+                { en: 'Prices inCREASE every year.', uz: 'Narxlar har yili oshadi (fe’l).' }
+              ],
+              mistake: 'Xato: ot va fe’lni bir xil ohangda talaffuz qilish.',
+              exception: 'Ayrim so‘zlar (answer, visit, promise) ot va fe’lda bir xil urg‘uda o‘qiladi.'
+            }
+          ],
+          lifeExamples: [
+            { cat: 'Kundalik hayot', en: 'Stress can affect your sleep.', uz: 'Stress uyquingizga ta’sir qilishi mumkin (fe’l).' },
+            { cat: 'Universitet', en: 'We need more practice before the presentation.', uz: 'Taqdimotdan oldin ko‘proq mashq kerak (ot).' },
+            { cat: 'Oila', en: 'Thank you for the lovely present!', uz: 'Ajoyib sovg‘a uchun rahmat (ot).' },
+            { cat: 'Ta’lim', en: 'He will present his research tomorrow.', uz: 'U ertaga tadqiqotini taqdim etadi (fe’l).' },
+            { cat: 'Ish', en: 'The new policy had a positive effect.', uz: 'Yangi siyosat ijobiy ta’sir ko‘rsatdi (ot).' },
+            { cat: 'IELTS', en: 'Social media affects young people’s habits.', uz: 'Ijtimoiy tarmoqlar yoshlarning odatlariga ta’sir qiladi.' }
+          ],
+          comparison: {
+            title: 'Eng ko‘p chalkashadigan ot va fe’l juftliklari',
+            headers: ['Ot (Noun)', 'Fe’l (Verb)', 'O‘zbekcha ma’no'],
+            rows: [
+              ['advice', 'advise', 'maslahat / maslahat bermoq'],
+              ['effect', 'affect', 'ta’sir (natija) / ta’sir qilmoq'],
+              ['breath', 'breathe', 'nafas / nafas olmoq'],
+              ['choice', 'choose', 'tanlov / tanlamoq']
+            ]
+          },
+          summary: 'So‘zning gapdagi o‘rniga qarang: ega yoki to‘ldiruvchi bo‘lsa — ot; harakatni bildirsa — fe’l. Imlo va urg‘uni ham shunga moslang.',
+          keyTakeaways: [
+            'Advice = ot (sanalmaydi); Advise = fe’l.',
+            'Effect = odatda ot; Affect = odatda fe’l.',
+            'PREsent (sovg‘a/hozir) vs preSENT (taqdim etmoq).'
+          ],
+          quizBasic: [
+            { q: 'Can you give me some ___ about learning English?', opts: ['advise', 'advice', 'advised', 'advising'], ans: 1, exp: '"Some" dan keyin ot kerak — "advice".' },
+            { q: 'Bad weather can ___ flight schedules.', opts: ['effect', 'affect', 'effective', 'affectedly'], ans: 1, exp: '"Can" dan keyin fe’l kerak — "affect".' },
+            { q: 'Take a deep ___ and relax.', opts: ['breathe', 'breath', 'breathing', 'breathed'], ans: 1, exp: '"A deep" dan keyin ot kerak — "breath".' },
+            { q: 'I ___ you to sleep early before the exam.', opts: ['advice', 'advise', 'advices', 'advisory'], ans: 1, exp: 'Ega ("I") dan keyin fe’l — "advise".' },
+            { q: 'The medicine had an immediate ___.', opts: ['affect', 'effect', 'affecting', 'affected'], ans: 1, exp: '"An immediate" dan keyin ot — "effect".' },
+            { q: 'You made a great ___.', opts: ['choose', 'choice', 'chose', 'chosen'], ans: 1, exp: '"A great" dan keyin ot — "choice".' },
+            { q: 'She cannot ___ under water.', opts: ['breath', 'breathe', 'breathes', 'breathed'], ans: 1, exp: '"Cannot" dan keyin fe’l — "breathe".' },
+            { q: 'Which one should we ___?', opts: ['choice', 'choose', 'choices', 'choosy'], ans: 1, exp: '"Should we" dan keyin fe’l — "choose".' },
+            { q: 'I will ___ the new plan on Monday.', opts: ['PREsent', 'preSENT', 'presence', 'presents'], ans: 1, exp: 'Fe’l sifatida urg‘u 2-bo‘g‘inga tushadi — "preSENT".' },
+            { q: 'Music is a universal ___.', opts: ['link (verb)', 'link (noun)', 'linking', 'linked'], ans: 1, exp: '"A universal" dan keyin ot vazifasida.' }
+          ],
+          quizHard: [
+            { q: 'Qaysi gap TO‘G‘RI?', opts: ['He gave me two advices.', 'He gave me two pieces of advice.', 'He advised me a good advice.', 'He gave me an advise.'], ans: 1, exp: '"Advice" sanalmaydi, shuning uchun "two pieces of advice" deyiladi.' },
+            { q: '"INcrease" va "inCREASE" da qaysi biri fe’l?', opts: ['INcrease', 'inCREASE', 'Ikkalasi ham ot', 'Farqi yo‘q'], ans: 1, exp: '2-bo‘g‘inga urg‘u tushgan "inCREASE" fe’ldir.' },
+            { q: '"The new law will ___ positive changes."', opts: ['affect', 'effect', 'affecting', 'affection'], ans: 1, exp: 'Bu yerda "effect" (rasmiy fe’l: "amalga oshirmoq / yuzaga keltirmoq") ma’nosida keladi.' },
+            { q: '"Lose" va "loose" dan qaysi biri fe’l?', opts: ['loose', 'lose', 'ikkalasi ham sifat', 'ikkalasi ham ot'], ans: 1, exp: '"Lose" = yo‘qotmoq (fe’l); "loose" = keng/bo‘sh (sifat).' },
+            { q: '"The doctor’s ___ really helped."', opts: ['advise', 'advice', 'advised', 'advising'], ans: 1, exp: 'Egalik kelishigidan ("doctor’s") keyin ot — "advice".' }
+          ]
+        },
+        {
+          id: 'conditionals',
+          title: 'Conditionals (0, 1, 2, 3)',
+          level: 'B2',
+          sourceLabel: 'O‘rnatilgan darslik (Demo kutubxona)',
+          sourceFaithfulness: 'Bu dars platformaning tayyor o‘quv bazasidan olingan.',
+          warnings: [],
+          intro: {
+            about: 'Conditionals (Shart ergash gaplar) — "agar ... bo‘lsa, ... bo‘ladi" tuzilmasini real, ehtimoliy, xayoliy va o‘tmishdagi afsus ma’nolarida ifodalaydi.',
+            why: 'Reja tuzish, maslahat berish, faraz qilish va o‘tmishdagi vaziyatlarni tahlil qilish uchun zarur.',
+            where: 'Muzokaralar, IELTS Speaking Part 3, hikoyalar va kunlik qaror qabul qilishda.',
+            daily: '"Agar yomg‘ir yog‘sa, soyabon olaman" yoki "Agar vaqtim ko‘proq bo‘lganda, sport bilan shug‘ullanardim".'
+          },
+          rules: [
+            {
+              name: '1. Zero & First Conditional (Haqiqiy shartlar)',
+              explanation: 'Zero — umumiy haqiqatlar (100%). First — kelajakdagi real ehtimol.',
+              formula: 'Zero: If + Present Simple, Present Simple | First: If + Present Simple, will + V1',
+              why: 'Tabiiy qonuniyat bilan kelajakdagi konkret rejani ajratib ko‘rsatish uchun.',
+              examples: [
+                { en: 'If you heat ice, it melts.', uz: 'Muzni qizdirsangiz, u eriydi (Zero).' },
+                { en: 'If I study hard, I will pass the exam.', uz: 'Agar qattiq o‘qisam, imtihondan o‘taman (First).' }
+              ],
+              mistake: 'Xato: "If it will rain, I will stay home." — To‘g‘ri: "If it rains, I will stay home."',
+              exception: '"If" qismida odatda "will" ishlatilmaydi.'
+            },
+            {
+              name: '2. Second & Third Conditional (Xayoliy va o‘tmishdagi shartlar)',
+              explanation: 'Second — hozir/kelajakdagi noreal yoki xayoliy vaziyat. Third — o‘tmishda bo‘lib o‘tgan, endi o‘zgartirib bo‘lmaydigan holat (afsus).',
+              formula: 'Second: If + Past Simple, would + V1 | Third: If + had + V3, would have + V3',
+              why: 'Hozirgi orzu bilan o‘tmishdagi afsusni aniq farqlash uchun.',
+              examples: [
+                { en: 'If I had more free time, I would learn Spanish.', uz: 'Agar bo‘sh vaqtim ko‘proq bo‘lganda, ispan tilini o‘rganardim (Second).' },
+                { en: 'If she had left earlier, she would have caught the bus.', uz: 'Agar u ertaroq chiqqanda, avtobusga ulgurardi (Third).' }
+              ],
+              mistake: 'Xato: "If I would have known, I would have called." — To‘g‘ri: "If I had known, I would have called."',
+              exception: 'Second Conditional da barcha shaxslar uchun "was" o‘rniga rasmiy "were" ishlatiladi: "If I were you...".'
+            }
+          ],
+          lifeExamples: [
+            { cat: 'Kundalik hayot', en: 'If you don’t water plants, they die.', uz: 'O‘simliklarga suv quymasangiz, ular quriydi.' },
+            { cat: 'Universitet', en: 'If I finish my thesis early, I will celebrate.', uz: 'Dissertatsiyamni erta tugatsam, nishonlayman.' },
+            { cat: 'Oila', en: 'If I lived closer, I would visit my parents every weekend.', uz: 'Yaqinroq yashaganimda, har dam olish kuni ota-onamni ko‘rardim.' },
+            { cat: 'Ta’lim', en: 'If he had practiced speaking, he would have scored higher.', uz: 'U gapirishni mashq qilganida, yuqoriroq ball olardi.' },
+            { cat: 'Ish', en: 'If the client approves, we will launch on Friday.', uz: 'Mijoz tasdiqlasa, juma kuni ishga tushiramiz.' },
+            { cat: 'IELTS', en: 'If governments invested more in parks, cities would be healthier.', uz: 'Hukumatlar bog‘larga ko‘proq sarmoya kiritsa, shaharlar sog‘lomroq bo‘lardi.' }
+          ],
+          comparison: {
+            title: '4 ta asosiy Conditional taqqoslanishi',
+            headers: ['Turi', 'If-qism', 'Asosiy qism', 'Ma’nosi'],
+            rows: [
+              ['Zero', 'Present Simple', 'Present Simple', 'Doimiy haqiqat / fakt'],
+              ['First', 'Present Simple', 'will + V1', 'Kelajakdagi real ehtimol'],
+              ['Second', 'Past Simple', 'would + V1', 'Hozirgi xayoliy / maslahat'],
+              ['Third', 'had + V3', 'would have + V3', 'O‘tmishdagi afsus / imkonsiz']
+            ]
+          },
+          summary: 'Avvalo vaziyat realmi, xayoliymi yoki o‘tmishda qolib ketganmi — shuni aniqlang. Shundan so‘ng 0, 1, 2 yoki 3-turi o‘z-o‘zidan kelib chiqadi.',
+          keyTakeaways: [
+            'If-qismida "will" yoki "would" ishlatilmaydi (oddiy shartlarda).',
+            'If gap boshida kelsa, undan keyin vergul qo‘yiladi.',
+            '"Unless" = "if ... not" (agar ... -masa).'
+          ],
+          quizBasic: [
+            { q: 'If you freeze water, it ___ into ice.', opts: ['turn', 'turns', 'will turn', 'turned'], ans: 1, exp: 'Zero Conditional — tabiiy fakt, Present Simple ("turns").' },
+            { q: 'If it rains tomorrow, we ___ at home.', opts: ['stay', 'will stay', 'would stay', 'stayed'], ans: 1, exp: 'First Conditional — kelajakdagi real ehtimol.' },
+            { q: 'If I ___ you, I would apply for that job.', opts: ['am', 'was', 'were', 'had been'], ans: 2, exp: 'Second Conditional maslahatda "If I were you" ishlatiladi.' },
+            { q: 'If she had studied, she ___ the test.', opts: ['will pass', 'would pass', 'would have passed', 'passed'], ans: 2, exp: 'Third Conditional: If + had + V3 → would have + V3.' },
+            { q: 'If he ___ harder, he will succeed.', opts: ['works', 'worked', 'will work', 'had worked'], ans: 0, exp: 'If-qismida Present Simple ("works") kerak.' },
+            { q: 'What would you do if you ___ a million dollars?', opts: ['win', 'won', 'will win', 'had won'], ans: 1, exp: 'Xayoliy vaziyat — Second Conditional ("won").' },
+            { q: 'We ___ the bus if we hadn’t run.', opts: ['would miss', 'would have missed', 'missed', 'will miss'], ans: 1, exp: 'Third Conditional natija qismi.' },
+            { q: 'I won’t go ___ you come with me.', opts: ['if', 'unless', 'when', 'while'], ans: 1, exp: '"Agar sen kelmasang" = "unless you come".' },
+            { q: 'If they call, ___ me immediately.', opts: ['telling', 'tell', 'will tell', 'told'], ans: 1, exp: 'First Conditional buyruq shaklida: If + Present, imperative.' },
+            { q: 'If I knew his number, I ___ him.', opts: ['call', 'will call', 'would call', 'had called'], ans: 2, exp: 'Second Conditional: Past Simple → would + V1.' }
+          ],
+          quizHard: [
+            { q: 'Mixed Conditional: "If I had slept well last night, I ___ tired now."', opts: ['wouldn’t be', 'wouldn’t have been', 'won’t be', 'am not'], ans: 0, exp: 'O‘tmishdagi shart (had slept) hozirgi natijaga (wouldn’t be now) bog‘liq.' },
+            { q: 'Qaysi gap TO‘G‘RI?', opts: ['If I will see him, I tell him.', 'If I see him, I will tell him.', 'If I saw him, I will tell him.', 'If I had seen him, I will tell him.'], ans: 1, exp: 'First Conditional tuzilmasi faqat B variantda to‘g‘ri.' },
+            { q: '"Had I known the truth, I would have helped." qaysi tur?', opts: ['First', 'Second', 'Third (inversiya)', 'Zero'], ans: 2, exp: '"Had I known" = "If I had known" (rasmiy inversiya).' },
+            { q: 'Unless = ?', opts: ['if ... not', 'because', 'although', 'as soon as'], ans: 0, exp: '"Unless" so‘zi "if ... not" ma’nosini beradi.' },
+            { q: '"If we hadn’t taken a map, we ___ lost."', opts: ['got', 'would get', 'would have gotten', 'will get'], ans: 2, exp: 'Third Conditional.' }
+          ]
+        },
+        {
+          id: 'passive-voice',
+          title: 'Passive Voice (Majhul nisbat)',
+          level: 'B1',
+          sourceLabel: 'O‘rnatilgan darslik (Demo kutubxona)',
+          sourceFaithfulness: 'Bu dars platformaning tayyor o‘quv bazasidan olingan.',
+          warnings: [],
+          intro: {
+            about: 'Passive Voice (Majhul nisbat) — harakatni KIM qilgani emas, balki harakat KIMGADIR yoki NIMAGADIR qilingani muhim bo‘lganda ishlatiladi.',
+            why: 'Ilmiy maqolalar, yangiliklar, jarayon tasviri (IELTS Task 1 Process) va rasmiy matnlar uchun asosiy vosita.',
+            where: 'Yangiliklarda, qoidalarda, retseptlarda, ishlab chiqarish jarayonlarini tasvirlashda.',
+            daily: '"Telefonim o‘g‘irlandi" (kim olgani noma’lum) yoki "Bu bino 1995-yilda qurilgan".'
+          },
+          rules: [
+            {
+              name: '1. Asosiy formula: be + V3',
+              explanation: 'Active gapdagi to‘ldiruvchi Passive da egaga aylanadi. Zamon o‘zgarishi "to be" fe’liga tushadi, asosiy fe’l esa DOIM V3 bo‘ladi.',
+              formula: 'S + [be (zamonga mos)] + V3 (+ by bajaruvchi)',
+              why: 'Harakat obyektiga urg‘u berish va bajaruvchi noma’lum yoki ahamiyatsiz bo‘lganda uni yashirish uchun.',
+              examples: [
+                { en: 'English is spoken all over the world.', uz: 'Ingliz tilida butun dunyo bo‘ylab gapiriladi.' },
+                { en: 'The room was cleaned yesterday.', uz: 'Xona kecha tozalandi.' }
+              ],
+              mistake: 'Xato: "The letter was write yesterday." — To‘g‘ri: "The letter was written yesterday."',
+              exception: 'O‘timsiz fe’llar (arrive, happen, sleep, die) Passive Voice da ISHLATILMAYDI!'
+            },
+            {
+              name: '2. Turli zamonlarda Passive Voice',
+              explanation: 'Present Simple (is/are + V3), Past Simple (was/were + V3), Present Continuous (is/are being + V3), Present Perfect (has/have been + V3), Modals (can/must/should be + V3).',
+              formula: 'Continuous → being + V3 | Perfect → been + V3 | Modal → modal + be + V3',
+              why: 'Har bir zamon o‘z ma’nosini yo‘qotmasdan majhul nisbatga o‘tishi uchun.',
+              examples: [
+                { en: 'The bridge is being repaired now.', uz: 'Ko‘prik hozir ta’mirlanmoqda.' },
+                { en: 'This rule must be followed.', uz: 'Bu qoidaga rioya qilinishi shart.' }
+              ],
+              mistake: 'Xato: "The bridge is repairing now." — To‘g‘ri: "The bridge is being repaired now."',
+              exception: '"by + bajaruvchi" faqat u muhim ma’lumot bo‘lsa yoziladi.'
+            }
+          ],
+          lifeExamples: [
+            { cat: 'Kundalik hayot', en: 'My order was delivered this morning.', uz: 'Buyurtmam bugun ertalab yetkazib berildi.' },
+            { cat: 'Universitet', en: 'The exam papers are checked by two teachers.', uz: 'Imtihon varaqalari ikki o‘qituvchi tomonidan tekshiriladi.' },
+            { cat: 'Oila', en: 'Dinner is usually served at 7 PM.', uz: 'Kechki ovqat odatda soat 19:00 da tortiladi.' },
+            { cat: 'Ta’lim', en: 'New computers have been installed in the lab.', uz: 'Laboratoriyaga yangi kompyuterlar o‘rnatildi.' },
+            { cat: 'Ish', en: 'All emails will be answered within 24 hours.', uz: 'Barcha xatlarga 24 soat ichida javob beriladi.' },
+            { cat: 'IELTS', en: 'After the beans are roasted, they are packed in bags.', uz: 'Donlar qovurilgandan so‘ng, ular qoplarga joylanadi.' }
+          ],
+          comparison: {
+            title: 'Active va Passive o‘zgarishi',
+            headers: ['Zamon', 'Active Voice', 'Passive Voice'],
+            rows: [
+              ['Present Simple', 'They make cars.', 'Cars are made.'],
+              ['Past Simple', 'Ali wrote the book.', 'The book was written by Ali.'],
+              ['Present Continuous', 'She is cleaning it.', 'It is being cleaned.'],
+              ['Present Perfect', 'We have solved it.', 'It has been solved.']
+            ]
+          },
+          summary: 'Passive Voice ning yagona oltin kaliti: mos zamondagi "to be" + fe’lning 3-shakli (V3). Bajaruvchi noma’lum bo‘lsa, "by" qo‘shish shart emas.',
+          keyTakeaways: [
+            'Doimo "be + V3" kombinatsiyasi saqlanadi.',
+            'Happen, arrive, sleep kabi o‘timsiz fe’llarda Passive bo‘lmaydi.',
+            'Continuous zamonlarda "being", Perfect zamonlarda "been" qo‘shiladi.'
+          ],
+          quizBasic: [
+            { q: 'Coffee ___ in Brazil.', opts: ['grows', 'is grown', 'are grown', 'grown'], ans: 1, exp: 'Kofe o‘zi o‘stirmaydi, uni o‘stirishadi → "is grown".' },
+            { q: 'This school ___ in 1980.', opts: ['built', 'was built', 'is built', 'were built'], ans: 1, exp: 'O‘tgan zamon Passive: "was built".' },
+            { q: 'The road is ___ repaired right now.', opts: ['be', 'been', 'being', 'to be'], ans: 2, exp: 'Present Continuous Passive: "is being + V3".' },
+            { q: 'The project has already ___ finished.', opts: ['be', 'been', 'being', 'was'], ans: 1, exp: 'Present Perfect Passive: "has been + V3".' },
+            { q: 'Phones must ___ turned off during the exam.', opts: ['be', 'been', 'being', 'are'], ans: 0, exp: 'Modal fe’ldan keyin: "must be + V3".' },
+            { q: 'The cake was made ___ my mother.', opts: ['with', 'from', 'by', 'for'], ans: 2, exp: 'Harakat bajaruvchisi "by" bilan beriladi.' },
+            { q: 'These windows ___ every Friday.', opts: ['clean', 'are cleaned', 'is cleaned', 'cleaned'], ans: 1, exp: 'Ko‘plikdagi ega ("windows") → "are cleaned".' },
+            { q: 'He will ___ invited to the meeting.', opts: ['is', 'be', 'been', 'being'], ans: 1, exp: '"Will be + V3".' },
+            { q: 'My wallet was ___ on the bus.', opts: ['steal', 'stole', 'stolen', 'stealing'], ans: 2, exp: '"Steal" ning V3 shakli — "stolen".' },
+            { q: 'Two letters ___ sent yesterday.', opts: ['was', 'were', 'are', 'be'], ans: 1, exp: 'Ko‘plik ("two letters") + o‘tgan zamon → "were".' }
+          ],
+          quizHard: [
+            { q: 'Qaysi fe’lni Passive Voice ga o‘tkazib BO‘LMAYDI?', opts: ['write', 'build', 'happen', 'send'], ans: 2, exp: '"Happen" (sodir bo‘lmoq) o‘timsiz fe’l — "was happened" XATO!' },
+            { q: 'Qaysi gap TO‘G‘RI?', opts: ['The accident was happened at night.', 'The accident happened at night.', 'The accident is happened at night.', 'The accident been happened.'], ans: 1, exp: 'O‘timsiz fe’l faqat Active shaklda bo‘ladi.' },
+            { q: '"Someone is watching us." → Passive:', opts: ['We are watched.', 'We are being watched.', 'We were being watched.', 'We have been watched.'], ans: 1, exp: 'Present Continuous Passive: "are being watched".' },
+            { q: '"People believe he is smart." → Rasmiy Passive:', opts: ['It is believed that he is smart.', 'He is believing smart.', 'It believed that he is smart.', 'He was believed smart.'], ans: 0, exp: '"It is believed/said/thought that..." rasmiy tuzilma.' },
+            { q: 'Process diagramda (IELTS Task 1) qaysi nisbat asosiy?', opts: ['Faqat Past Simple Active', 'Present Simple Passive', 'Past Continuous', 'Future Perfect'], ans: 1, exp: 'Jarayon bosqichlarini tasvirlashda asosan Present Simple Passive ishlatiladi.' }
+          ]
+        }
+      ];
+
+      // ---------- APP STATE ----------
+      const defaultState = {
+        theme: 'light',
+        activePage: 'home',
+        activeLessonId: 'present-perfect',
+        activeLevel: 'B1',
+        bodyFont: 'primary',
+        fontSize: 16,
+        aiMode: 'demo',
+        backendUrl: '',
+        lessons: JSON.parse(JSON.stringify(BUILTIN_LESSONS)),
+        chatHistory: {},
+        progress: {
+          completedLessons: [],
+          attempts: 0,
+          totalAnswered: 0,
+          totalCorrect: 0,
+          mastery: {},
+          weakTopics: {},
+          activity: []
+        },
+        uploadedPdfText: '',
+        uploadedPdfName: '',
+        uploadedImgText: '',
+        uploadedImages: [] // runtime only (not persisted to localStorage)
+      };
+
+      let state = loadState();
+      let slideIndex = 0;
+      let slideTimer = null;
+      let voiceQueue = [];
+      let voiceIndex = 0;
+      let isVoicePlaying = false;
+      let modalCallback = null;
+      let pendingPdfObj = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultState));
+          const parsed = JSON.parse(raw);
+          return {
+            ...JSON.parse(JSON.stringify(defaultState)),
+            ...parsed,
+            progress: { ...defaultState.progress, ...(parsed.progress || {}) },
+            lessons: Array.isArray(parsed.lessons) && parsed.lessons.length ? parsed.lessons : JSON.parse(JSON.stringify(BUILTIN_LESSONS)),
+            uploadedImages: []
+          };
+        } catch (e) {
+          return JSON.parse(JSON.stringify(defaultState));
+        }
+      }
+
+      function saveState() {
+        try {
+          const toSave = { ...state, uploadedImages: [] };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+        } catch (e) {
+          showToast('LocalStorage xotirasi to‘ldi yoki bloklangan.', 'warn');
+        }
+      }
+
+      // ---------- UI HELPERS ----------
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(msg, type = 'info') {
+        const box = $('#toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast' + (type === 'warn' ? ' warn' : type === 'error' ? ' error' : '');
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => el.remove(), 3600);
+      }
+
+      function openModal(title, message, onConfirm) {
+        $('#modalTitle').textContent = title;
+        $('#modalMessage').textContent = message;
+        modalCallback = onConfirm;
+        $('#confirmModal').classList.add('open');
+      }
+
+      function closeModal() {
+        $('#confirmModal').classList.remove('open');
+        modalCallback = null;
+      }
+
+      function getActiveLesson() {
+        return state.lessons.find(l => l.id === state.activeLessonId) || state.lessons[0];
+      }
+
+      function logActivity(text) {
+        const time = new Date().toLocaleString('uz-UZ', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        state.progress.activity.unshift({ text, time });
+        if (state.progress.activity.length > 20) state.progress.activity.pop();
+      }
+
+      // ---------- THEME, FONT & NETWORK ----------
+      function applyVisualSettings() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        $('#themeToggle').innerHTML = state.theme === 'dark' ? '☀️ <span class="hide-sm">Yorug‘</span>' : '🌙 <span class="hide-sm">Qorong‘i</span>';
+
+        const fontMap = {
+          primary: 'var(--font-primary)',
+          secondary: 'var(--font-secondary)',
+          ui: 'var(--font-ui)'
+        };
+        document.documentElement.style.setProperty('--active-body-font', fontMap[state.bodyFont] || fontMap.primary);
+        document.documentElement.style.setProperty('--base-size', Math.min(18, Math.max(14, Number(state.fontSize) || 16)) + 'px');
+        $('#topbarLevel').textContent = state.activeLevel;
+        $('#fontSizeReadout').textContent = state.fontSize + 'px';
+        $('#settingBodyFont').value = state.bodyFont;
+        $('#settingFontSize').value = state.fontSize;
+        $('#settingAiMode').value = state.aiMode;
+        $('#settingBackendUrl').value = state.backendUrl;
+
+        const isLive = state.aiMode === 'backend' && state.backendUrl.trim().startsWith('https://');
+        const pill = $('#sidebarModePill');
+        pill.className = 'status-pill ' + (isLive ? 'live' : 'demo');
+        $('#sidebarModeText').textContent = isLive ? 'Backend AI ulangan' : 'Demo rejimi';
+        $('#homeDemoBanner').style.display = isLive ? 'none' : 'block';
+      }
+
+      function updateOnlineStatus() {
+        const online = navigator.onLine !== false;
+        $('#sidebarNetText').textContent = online ? 'Online holat' : 'Offline holat';
+        $('#sidebarNetPill').style.color = online ? '#86EFAC' : '#FCD34D';
+      }
+
+      // ---------- NAVIGATION ----------
+      const pageTitles = {
+        'home': 'Bosh sahifa',
+        'new-lesson': 'Yangi dars boshlash',
+        'upload-pdf': 'PDF yuklash',
+        'upload-image': 'Rasm yuklash',
+        'lesson': 'Darsni o‘rganish',
+        'ai-teacher': 'AI O‘qituvchi',
+        'voice-lesson': 'Ovozli dars',
+        'video-lesson': 'Video dars',
+        'practice': 'Mashqlar',
+        'progress': 'Natijalarim',
+        'saved-lessons': 'Saqlangan darslar',
+        'settings': 'Sozlamalar'
+      };
+
+      function goToPage(pageId) {
+        if (!pageTitles[pageId]) return;
+        stopSlideAuto();
+        stopSpeech();
+        state.activePage = pageId;
+        $$('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + pageId));
+        $$('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+        $('#topbarTitle').textContent = pageTitles[pageId];
+        $('#sidebar').classList.remove('open');
+        $('#sidebarOverlay').classList.remove('open');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderPage(pageId);
+        saveState();
+      }
+
+      function renderPage(pageId) {
+        if (pageId === 'home') renderHome();
+        else if (pageId === 'lesson') renderLesson();
+        else if (pageId === 'ai-teacher') renderChat();
+        else if (pageId === 'voice-lesson') renderVoicePage();
+        else if (pageId === 'video-lesson') renderVideoPage();
+        else if (pageId === 'practice') renderPractice();
+        else if (pageId === 'progress') renderProgress();
+        else if (pageId === 'saved-lessons') renderSavedLessons();
+      }
+
+      // ---------- 1. HOME ----------
+      function renderHome() {
+        $('#statLessonsDone').textContent = state.progress.completedLessons.length;
+        $('#statQuizSolved').textContent = state.progress.totalAnswered;
+        const acc = state.progress.totalAnswered > 0
+          ? Math.round((state.progress.totalCorrect / state.progress.totalAnswered) * 100)
+          : 0;
+        $('#statAccuracy').textContent = acc + '%';
+        $('#statSavedCount').textContent = state.lessons.length;
+
+        const grid = $('#homeLibraryGrid');
+        grid.innerHTML = state.lessons.slice(0, 6).map(l => {
+          const done = state.progress.completedLessons.includes(l.id);
+          return `
+            <div class="card hoverable" style="margin:0; cursor:pointer;" data-open-lesson="${escapeHtml(l.id)}">
+              <div class="flex-between" style="margin-bottom:6px;">
+                <span class="badge badge-indigo">${escapeHtml(l.level)}</span>
+                ${done ? '<span class="badge badge-green">✓ O‘rganildi</span>' : '<span class="badge badge-teal">O‘qish</span>'}
+              </div>
+              <h3>${escapeHtml(l.title)}</h3>
+              <p class="meta" style="margin:0;">${escapeHtml(l.intro.about.slice(0, 105))}...</p>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // ---------- 2. NEW LESSON & SOURCE ANALYZER ----------
+      function buildLocalSourceLesson(topic, level, sourceType, sourceText) {
+        const cleanTopic = topic.trim() || 'Yuklangan material tahlili';
+        const matchBuiltin = state.lessons.find(l => l.title.toLowerCase().includes(cleanTopic.toLowerCase()));
+        if (matchBuiltin && !sourceText.trim()) {
+          return { ...matchBuiltin, level };
+        }
+
+        const sentences = (sourceText || '')
+          .split(/(?<=[.!?])\s+|\n+/)
+          .map(s => s.trim())
+          .filter(s => s.length > 10);
+
+        const sampleSentences = sentences.slice(0, 6);
+        const warnings = [];
+        if (sourceType === 'image' && sourceText.length < 40) {
+          warnings.push('Rasmdan juda kam matn aniqlandi. Rasm sifati past yoki matn xira bo‘lishi mumkin.');
+        }
+        if (sourceType === 'pdf' && sourceText.length < 40) {
+          warnings.push('PDF hujjatdan kam matn ajratildi. Skanerlangan sahifa bo‘lsa OCR tugmasidan foydalaning.');
+        }
+
+        // Simple rule keyword detection from user source
+        const foundPatterns = [];
+        const lower = sourceText.toLowerCase();
+        if (/\b(have|has)\s+\w+(ed|en)\b/.test(lower)) foundPatterns.push({ name: 'Present Perfect alomatlari', desc: 'Matnda have/has + V3 ko‘rinishidagi birikmalar aniqlandi.' });
+        if (/\b(which|who|whose|where|that)\b/.test(lower)) foundPatterns.push({ name: 'Relative Clauses belgilari', desc: 'Matnda nisbiy olmoshlar (who/which/that/where) uchradi.' });
+        if (/\b(if|unless|would)\b/.test(lower)) foundPatterns.push({ name: 'Shart gaplar (Conditionals)', desc: 'Matnda if/unless/would tuzilmalari mavjud.' });
+        if (/\b(is|are|was|were)\s+(being\s+)?\w+(ed|en)\b/.test(lower)) foundPatterns.push({ name: 'Passive Voice (Majhul nisbat)', desc: 'Matnda be + V3 shaklidagi majhul nisbat tuzilmalari aniqlandi.' });
+        if (/\b(can|must|should|might|could)\b/.test(lower)) foundPatterns.push({ name: 'Modal fe’llar', desc: 'Matnda can/must/should/might kabi modal fe’llar ishlatilgan.' });
+
+        if (!foundPatterns.length) {
+          foundPatterns.push({
+            name: `${cleanTopic} — asosiy tuzilma`,
+            desc: 'Demo rejimida chuqur semantik AI tahlili mavjud emas. Quyida yuborilgan manba gaplari ajratib ko‘rsatildi.'
+          });
+        }
+
+        const rules = foundPatterns.map((fp, idx) => ({
+          name: `${idx + 1}. ${fp.name}`,
+          explanation: `${fp.desc} (Asosiy manba: ${sourceType === 'pdf' ? 'yuklangan PDF' : sourceType === 'image' ? 'yuklangan rasm OCR' : 'siz kiritgan matn'}).`,
+          formula: 'To‘liq AI formula tahlili uchun Sozlamalar → Backend AI endpointini ulang',
+          why: 'Bu bo‘lim aynan siz yuborgan matnda uchragan kalit so‘zlar asosida shakllantirildi.',
+          examples: (sampleSentences.slice(idx * 2, idx * 2 + 2).length ? sampleSentences.slice(idx * 2, idx * 2 + 2) : [cleanTopic + ' — manba matnini tekshiring.'])
+            .map(s => ({ en: s, uz: '[Qo‘shimcha ma’lumot: tarjima uchun Backend AI ulanishi talab qilinadi]' })),
+          mistake: 'E’tibor bering: Demo rejimida grammatik xatolarni chuqur tekshirish cheklangan.',
+          exception: 'Agar matnda noaniq yoki OCR xatoli qatorlar bo‘lsa, ularni "PDF/Rasm yuklash" bo‘limida tahrirlang.'
+        }));
+
+        const id = 'custom-' + Date.now();
+        const quizPool = sampleSentences.length >= 2 ? sampleSentences : [
+          `${cleanTopic} mavzusidagi asosiy qoidani eslab qoling.`,
+          `Manbadagi har bir misolning fe’l shaklini tekshiring.`
+        ];
+
+        const makeQ = (n, hard) => ({
+          q: `${hard ? '[Murakkab] ' : ''}${cleanTopic} — ${n}-mashq: Manbaga ko‘ra qaysi yondashuv to‘g‘ri?`,
+          opts: [
+            'Avvalo yuborilgan materialdagi gap tuzilmasini tahlil qilish',
+            'Materialni o‘qimasdan taxminiy qoida yozish',
+            'Faqat tarjimaga qarab grammatikani e’tiborsiz qoldirish',
+            'Istisno va xatolarni tekshirmaslik'
+          ],
+          ans: 0,
+          exp: 'To‘g‘ri o‘rganish uchun har doim asosiy manba matni va gap tuzilmasiga tayanish kerak.'
+        });
+
+        return {
+          id,
+          title: cleanTopic,
+          level,
+          sourceLabel: sourceType === 'pdf' ? `PDF: ${state.uploadedPdfName || 'hujjat'}` : sourceType === 'image' ? 'Rasm OCR manbasi' : 'Foydalanuvchi matni (Demo tahlil)',
+          sourceFaithfulness: 'Bu dars Demo rejimida mahalliy matn tahlilchisi orqali tuzildi. Manbada yo‘q qoidalar sizning matningizga tegishli deb ko‘rsatilmadi.',
+          warnings,
+          rawSourceExcerpt: sourceText.slice(0, 1200),
+          intro: {
+            about: `"${cleanTopic}" mavzusi bo‘yicha siz yuborgan material (${sentences.length} ta gap / ${sourceText.length} ta belgi) asosida tayyorlangan dars qoralamasi.`,
+            why: 'Yuborilgan manbani tizimli bo‘limlarga ajratish orqali uni tezroq o‘zlashtirish va noaniq qismlarni aniqlash osonlashadi.',
+            where: 'Kitob, darslik yoki konspektingizdagi qoidalarni bosqichma-bosqich takrorlashda qo‘llang.',
+            daily: `Bu mavzu ${level} darajasida ko‘rib chiqilmoqda. (${quizPool[0].slice(0, 70)})`
+          },
+          rules,
+          lifeExamples: sampleSentences.slice(0, 6).map((s, i) => ({
+            cat: ['Manba 1', 'Manba 2', 'Manba 3', 'Manba 4', 'Manba 5', 'Manba 6'][i] || 'Manba',
+            en: s,
+            uz: 'Siz yuborgan materialdan bevosita olingan gap.'
+          })),
+          comparison: {
+            title: 'Manba tahlili holati',
+            headers: ['Ko‘rsatkich', 'Qiymat', 'Izoh'],
+            rows: [
+              ['Topilgan gaplar', String(sentences.length), 'Mahalliy ajratish'],
+              ['Aniqlangan naqshlar', String(foundPatterns.length), 'Kalit so‘z tahlili'],
+              ['AI Chuqur tahlil', 'Demo rejimi', 'Backend AI ulanganda faollashadi']
+            ]
+          },
+          summary: `"${cleanTopic}" bo‘yicha manba matni qabul qilindi va ${foundPatterns.length} ta asosiy naqsh ajratildi. To‘liq AI dars, tarjima va xatolar tahlili uchun Sozlamalarda backend serveringizni ulang.`,
+          keyTakeaways: [
+            `Asosiy manba: ${sourceType.toUpperCase()}`,
+            `CEFR daraja: ${level}`,
+            'Qo‘shimcha ma’lumotlar aniq belgilangan.'
+          ],
+          quizBasic: Array.from({ length: 10 }, (_, i) => makeQ(i + 1, false)),
+          quizHard: Array.from({ length: 5 }, (_, i) => makeQ(i + 1, true))
+        };
+      }
+
+      async function handleGenerateLesson() {
+        const topic = $('#topicInput').value.trim();
+        const level = $('#levelSelect').value;
+        const sourceType = $('#sourceTypeSelect').value;
+        let sourceText = $('#sourceNotesInput').value.trim();
+
+        if (sourceType === 'pdf' && state.uploadedPdfText) sourceText = state.uploadedPdfText;
+        if (sourceType === 'image' && state.uploadedImgText) sourceText = state.uploadedImgText;
+
+        if (!topic && !sourceText) {
+          showToast('Iltimos, mavzu nomini yozing yoki PDF/rasm matnini kiriting.', 'warn');
+          return;
+        }
+
+        state.activeLevel = level;
+        $('#generateStatus').innerHTML = '<div class="notice notice-teal">Material tahlil qilinmoqda, kuting...</div>';
+
+        // If user selected Backend API mode with valid HTTPS URL
+        if (state.aiMode === 'backend' && state.backendUrl.trim().startsWith('https://')) {
+          try {
+            const resp = await fetch(state.backendUrl.trim(), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'generate_lesson', topic, level, sourceType, sourceText })
+            });
+            if (!resp.ok) throw new Error('Server javob xatosi: ' + resp.status);
+            const data = await resp.json();
+            if (data && data.lesson && data.lesson.title) {
+              data.lesson.id = data.lesson.id || ('ai-' + Date.now());
+              state.lessons.unshift(data.lesson);
+              state.activeLessonId = data.lesson.id;
+              logActivity(`AI dars yaratildi: ${data.lesson.title}`);
+              saveState();
+              $('#generateStatus').innerHTML = '';
+              showToast('AI dars muvaffaqiyatli yaratildi!');
+              goToPage('lesson');
+              return;
+            }
+            throw new Error('Server kutilgan lesson JSON formatini qaytarmadi.');
+          } catch (err) {
+            $('#generateStatus').innerHTML = `<div class="notice notice-danger"><strong>Backend xatosi:</strong> ${escapeHtml(err.message)}. Mahalliy Demo tahliliga o‘tilmoqda...</div>`;
+          }
+        }
+
+        // Demo mode: check built-in first if topic matches without custom source text
+        const builtin = !sourceText ? state.lessons.find(l => l.title.toLowerCase().includes(topic.toLowerCase())) : null;
+        if (builtin) {
+          state.activeLessonId = builtin.id;
+          logActivity(`Dars ochildi: ${builtin.title} (${level})`);
+          saveState();
+          $('#generateStatus').innerHTML = '';
+          showToast(`"${builtin.title}" darsi ochildi.`);
+          goToPage('lesson');
+          return;
+        }
+
+        const customLesson = buildLocalSourceLesson(topic, level, sourceType, sourceText);
+        state.lessons.unshift(customLesson);
+        state.activeLessonId = customLesson.id;
+        logActivity(`Manba tahlil qilindi (Demo): ${customLesson.title}`);
+        saveState();
+        $('#generateStatus').innerHTML = '';
+        showToast('Material asosida Demo dars tayyorlandi.');
+        goToPage('lesson');
+      }
+
+      // ---------- 3. UPLOAD PDF (PDF.js) ----------
+      async function processPdfFile(file) {
+        $('#pdfErrorBox').innerHTML = '';
+        if (!file) return;
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          $('#pdfErrorBox').innerHTML = '<div class="notice notice-danger">Faqat <strong>.pdf</strong> formatidagi fayllarni yuklash mumkin.</div>';
+          return;
+        }
+        if (file.size > MAX_PDF_BYTES) {
+          $('#pdfErrorBox').innerHTML = '<div class="notice notice-danger">Fayl hajmi juda katta! Maksimal limit: <strong>20 MB</strong>.</div>';
+          return;
+        }
+        if (!window.pdfjsLib) {
+          $('#pdfErrorBox').innerHTML = '<div class="notice notice-amber"><strong>PDF.js kutubxonasi yuklanmadi</strong> (internet aloqasi kerak bo‘lishi mumkin). Offline holatda matnni "Yangi dars" sahifasiga qo‘lda joylashtirishingiz mumkin.</div>';
+          return;
+        }
+
+        try {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          $('#pdfProgressBox').style.display = 'block';
+          $('#pdfProgressLabel').textContent = 'PDF o‘qilmoqda...';
+          $('#pdfProgressFill').style.width = '10%';
+          $('#pdfProgressPct').textContent = '10%';
+
+          const buf = await file.arrayBuffer();
+          const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+          pendingPdfObj = pdf;
+
+          const totalPages = pdf.numPages;
+          const renderCap = Math.min(totalPages, 12); // keep mobile memory safe
+          $('#pdfResultCard').style.display = 'block';
+          $('#pdfFileName').textContent = file.name;
+          $('#pdfMetaInfo').textContent = `${totalPages} sahifa • ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+          $('#pdfPagesGrid').innerHTML = '';
+
+          let fullText = '';
+          let emptyPages = [];
+
+          for (let i = 1; i <= renderCap; i++) {
+            const pct = Math.round(10 + (i / renderCap) * 90);
+            $('#pdfProgressFill').style.width = pct + '%';
+            $('#pdfProgressPct').textContent = pct + '%';
+
+            const page = await pdf.getPage(i);
+            const txtContent = await page.getTextContent();
+            const pageText = txtContent.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+
+            if (pageText.length < 15) emptyPages.push(i);
+            fullText += `\n--- [${i}-sahifa] ---\n` + (pageText || '[Matn topilmadi — skanerlangan sahifa bo‘lishi mumkin]');
+
+            const viewport = page.getViewport({ scale: 0.45 });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+            const card = document.createElement('div');
+            card.className = 'preview-item';
+            card.appendChild(canvas);
+            const lbl = document.createElement('div');
+            lbl.className = 'caption';
+            lbl.innerHTML = `<strong>${i}-sahifa</strong> ${pageText.length < 15 ? '<span class="badge badge-amber">OCR kerak</span>' : ''}`;
+            card.appendChild(lbl);
+            $('#pdfPagesGrid').appendChild(card);
+          }
+
+          if (totalPages > renderCap) {
+            fullText += `\n\n[Eslatma: Xotira xavfsizligi uchun dastlabki ${renderCap} sahifa ko‘rsatildi.]`;
+          }
+
+          state.uploadedPdfText = fullText.trim();
+          state.uploadedPdfName = file.name;
+          $('#pdfExtractedText').value = state.uploadedPdfText;
+          $('#pdfProgressBox').style.display = 'none';
+
+          if (emptyPages.length > 0) {
+            $('#pdfWarningBox').innerHTML = `<div class="notice notice-amber"><strong>Ogohlantirish:</strong> Quyidagi sahifalarda raqamli matn aniqlanmadi (skanerlangan rasm bo‘lishi mumkin): <strong>${emptyPages.join(', ')}</strong>. OCR tugmasini bosib o‘qitib ko‘rishingiz mumkin.</div>`;
+            $('#pdfRunOcrBtn').style.display = 'inline-flex';
+          } else {
+            $('#pdfWarningBox').innerHTML = `<div class="notice notice-teal">PDF matni muvaffaqiyatli ajratib olindi! Endi "Shu PDF asosida dars yaratish" tugmasini bosing.</div>`;
+            $('#pdfRunOcrBtn').style.display = 'none';
+          }
+          logActivity(`PDF yuklandi: ${file.name} (${totalPages} sahifa)`);
+          saveState();
+        } catch (err) {
+          $('#pdfProgressBox').style.display = 'none';
+          $('#pdfErrorBox').innerHTML = `<div class="notice notice-danger">PDF faylni o‘qishda xatolik: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      async function runOcrOnPdfPages() {
+        if (!pendingPdfObj || !window.Tesseract) {
+          showToast('OCR (Tesseract.js) mavjud emas. Internet aloqasini tekshiring.', 'warn');
+          return;
+        }
+        $('#pdfProgressBox').style.display = 'block';
+        $('#pdfProgressLabel').textContent = 'Skanerlangan PDF uchun OCR ishlamoqda...';
+        let ocrOut = '';
+        const canvases = $$('#pdfPagesGrid canvas');
+        for (let i = 0; i < canvases.length; i++) {
+          const pct = Math.round(((i + 0.5) / canvases.length) * 100);
+          $('#pdfProgressFill').style.width = pct + '%';
+          $('#pdfProgressPct').textContent = pct + '%';
+          try {
+            const res = await window.Tesseract.recognize(canvases[i], 'eng');
+            ocrOut += `\n--- [${i + 1}-sahifa OCR] ---\n${res.data.text.trim()}\n`;
+          } catch (e) {
+            ocrOut += `\n--- [${i + 1}-sahifa OCR xatosi] ---\n`;
+          }
+        }
+        state.uploadedPdfText = ocrOut.trim();
+        $('#pdfExtractedText').value = state.uploadedPdfText;
+        $('#pdfProgressBox').style.display = 'none';
+        showToast('PDF sahifalari OCR orqali tahlil qilindi!');
+      }
+
+      // ---------- 4. UPLOAD IMAGES & OCR ----------
+      function handleImageFiles(files) {
+        $('#imgErrorBox').innerHTML = '';
+        const arr = Array.from(files || []);
+        let rejected = 0;
+        let lowQuality = [];
+
+        arr.forEach(file => {
+          if (!/^image\/(jpeg|jpg|png)$/i.test(file.type)) { rejected++; return; }
+          if (file.size > MAX_IMG_BYTES) {
+            showToast(`${file.name} 10 MB dan katta — o‘tkazib yuborildi.`, 'warn');
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const isLow = img.width < 600 || img.height < 400;
+              if (isLow) lowQuality.push(`${file.name} (${img.width}×${img.height}px)`);
+              state.uploadedImages.push({ name: file.name, dataUrl: e.target.result, w: img.width, h: img.height, isLow });
+              renderImagePreviews();
+              if (lowQuality.length) {
+                $('#imgQualityWarnings').innerHTML = `<div class="notice notice-amber"><strong>Rasm sifati bo‘yicha ogohlantirish:</strong> Quyidagi rasmlar past sifatli (${lowQuality.join(', ')}). OCR natijasida xatolar bo‘lishi mumkin — iloji bo‘lsa tiniqroq surat yuklang.</div>`;
+              }
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        if (rejected) {
+          $('#imgErrorBox').innerHTML = '<div class="notice notice-danger">Faqat JPG, JPEG va PNG formatidagi rasmlar qabul qilinadi.</div>';
+        }
+      }
+
+      function renderImagePreviews() {
+        const grid = $('#imgPreviewGrid');
+        const has = state.uploadedImages.length > 0;
+        $('#clearImagesBtn').style.display = has ? 'inline-flex' : 'none';
+        $('#runOcrBtn').style.display = has ? 'inline-flex' : 'none';
+        $('#imgToLessonBtn').style.display = has ? 'inline-flex' : 'none';
+
+        grid.innerHTML = state.uploadedImages.map((img, i) => `
+          <div class="preview-item">
+            <img src="${img.dataUrl}" alt="${escapeHtml(img.name)}">
+            <div class="caption">${escapeHtml(img.name)} (${img.w}×${img.h})</div>
+            ${img.isLow ? '<span class="badge badge-amber">Past sifat</span>' : '<span class="badge badge-green">Sifatli</span>'}
+          </div>
+        `).join('');
+      }
+
+      async function runImageOcr() {
+        if (!state.uploadedImages.length) return;
+        if (!window.Tesseract) {
+          showToast('OCR (Tesseract.js) yuklanmadi. Internet aloqasini tekshiring.', 'warn');
+          return;
+        }
+        $('#ocrProgressBox').style.display = 'block';
+        let combined = '';
+        for (let i = 0; i < state.uploadedImages.length; i++) {
+          const item = state.uploadedImages[i];
+          $('#ocrProgressLabel').textContent = `Rasm ${i + 1}/${state.uploadedImages.length} o‘qilmoqda...`;
+          try {
+            const res = await window.Tesseract.recognize(item.dataUrl, 'eng', {
+              logger: m => {
+                if (m.status === 'recognizing text') {
+                  const p = Math.round(((i + m.progress) / state.uploadedImages.length) * 100);
+                  $('#ocrProgressFill').style.width = p + '%';
+                  $('#ocrProgressPct').textContent = p + '%';
+                }
+              }
+            });
+            const txt = (res.data.text || '').trim();
+            combined += `\n--- [${i + 1}-rasm: ${item.name}] ---\n${txt || '[Matn aniqlanmadi]'}\n`;
+          } catch (e) {
+            combined += `\n--- [${i + 1}-rasm: Xatolik yuz berdi] ---\n`;
+          }
+        }
+        state.uploadedImgText = combined.trim();
+        $('#ocrExtractedText').value = state.uploadedImgText;
+        $('#ocrResultBox').style.display = 'block';
+        $('#ocrProgressBox').style.display = 'none';
+        showToast('OCR tahlili yakunlandi!');
+      }
+
+      // ---------- 5. LESSON VIEW ----------
+      function renderLesson() {
+        const l = getActiveLesson();
+        if (!l) return;
+        const done = state.progress.completedLessons.includes(l.id);
+
+        const warningsHtml = (l.warnings || []).map(w => `<div class="notice notice-amber"><strong>Ogohlantirish:</strong> ${escapeHtml(w)}</div>`).join('');
+
+        const rulesHtml = (l.rules || []).map(r => `
+          <div class="rule-card">
+            <h3 class="rule-text">${escapeHtml(r.name)}</h3>
+            <p>${escapeHtml(r.explanation)}</p>
+            <div class="formula-box">${escapeHtml(r.formula)}</div>
+            <p class="meta"><strong>Nima uchun aynan shunday?</strong> ${escapeHtml(r.why)}</p>
+            <div style="margin-top:8px;">
+              ${(r.examples || []).map(ex => `
+                <div class="example-item">
+                  <div>
+                    <div class="example-en">${escapeHtml(ex.en)}</div>
+                    <div class="example-uz">${escapeHtml(ex.uz)}</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" data-speak="${escapeHtml(ex.en)}" title="Inglizcha talaffuz">🔊</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="mistake-box"><strong>⚠️ Ko‘p uchraydigan xato:</strong> ${escapeHtml(r.mistake)}</div>
+            <div class="exception-box"><strong>💡 Istisno / eslatma:</strong> ${escapeHtml(r.exception)}</div>
+          </div>
+        `).join('');
+
+        const lifeHtml = (l.lifeExamples || []).map(ex => `
+          <div class="example-item">
+            <div>
+              <span class="badge badge-teal" style="margin-bottom:4px;">${escapeHtml(ex.cat)}</span>
+              <div class="example-en">${escapeHtml(ex.en)}</div>
+              <div class="example-uz">${escapeHtml(ex.uz)}</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" data-speak="${escapeHtml(ex.en)}" title="Tinglash">🔊</button>
+          </div>
+        `).join('');
+
+        const compHtml = l.comparison ? `
+          <div class="card">
+            <div class="lesson-section-tag">4. Murakkab joylar va farqlar</div>
+            <h2>${escapeHtml(l.comparison.title)}</h2>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>${l.comparison.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                <tbody>${l.comparison.rows.map(row => `<tr>${row.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        ` : '';
+
+        $('#lessonContainer').innerHTML = `
+          <div class="hero-card">
+            <div class="flex-between">
+              <span class="badge" style="background:rgba(255,255,255,0.2); color:#fff;">${escapeHtml(l.level)} • ${escapeHtml(l.sourceLabel)}</span>
+              ${done ? '<span class="badge badge-green">✓ O‘rganilgan</span>' : ''}
+            </div>
+            <h1 style="margin-top:8px;">${escapeHtml(l.title)}</h1>
+            <p>${escapeHtml(l.intro.about)}</p>
+            <div class="hero-actions">
+              <button class="btn btn-hero" data-goto="practice">📝 15 ta mashq yechish</button>
+              <button class="btn btn-hero-outline" data-goto="ai-teacher">💬 AI dan so‘rash</button>
+              <button class="btn btn-hero-outline" data-goto="voice-lesson">🎧 Ovozli dars</button>
+              <button class="btn btn-hero-outline" data-goto="video-lesson">🎬 Video ssenariy</button>
+            </div>
+          </div>
+
+          <div class="notice notice-teal"><strong>Manbaga sodiqlik:</strong> ${escapeHtml(l.sourceFaithfulness)}</div>
+          ${warningsHtml}
+
+          <div class="card">
+            <div class="lesson-section-tag">1. Mavzuga kirish</div>
+            <div class="grid-2">
+              <div><strong>Nima haqida?</strong><p>${escapeHtml(l.intro.about)}</p></div>
+              <div><strong>Nima uchun kerak?</strong><p>${escapeHtml(l.intro.why)}</p></div>
+              <div><strong>Ingliz tilida qayerda ishlatiladi?</strong><p>${escapeHtml(l.intro.where)}</p></div>
+              <div><strong>Kundalik hayotda qanday qo‘llanadi?</strong><p>${escapeHtml(l.intro.daily)}</p></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="lesson-section-tag">2. Asosiy tushuntirish</div>
+            <h2>Qoidalar, formulalar va tahlil</h2>
+            ${rulesHtml}
+          </div>
+
+          <div class="card">
+            <div class="lesson-section-tag">3. Hayotiy misollar</div>
+            <h2>Kundalik hayot, universitet, oila, ish va IELTS</h2>
+            <div class="grid-2">${lifeHtml}</div>
+          </div>
+
+          ${compHtml}
+
+          <div class="card">
+            <div class="lesson-section-tag">5. Mavzuni mustahkamlash</div>
+            <h2>Qisqa xulosa</h2>
+            <p>${escapeHtml(l.summary)}</p>
+            <ul>
+              ${(l.keyTakeaways || []).map(k => `<li style="margin-bottom:6px;">${escapeHtml(k)}</li>`).join('')}
+            </ul>
+            <div class="flex-between" style="margin-top:16px;">
+              <button class="btn btn-secondary" id="markLessonDoneBtn">${done ? '✓ O‘rganilgan deb belgilangan' : '✓ Darsni tugallangan deb belgilash'}</button>
+              <button class="btn btn-primary" data-goto="practice">Mashqlarga o‘tish →</button>
+            </div>
+          </div>
+        `;
+
+        const markBtn = $('#markLessonDoneBtn');
+        if (markBtn) {
+          markBtn.addEventListener('click', () => {
+            if (!state.progress.completedLessons.includes(l.id)) {
+              state.progress.completedLessons.push(l.id);
+              logActivity(`Dars tugallandi: ${l.title}`);
+              saveState();
+              showToast('Ajoyib! Dars o‘rganilganlar ro‘yxatiga qo‘shildi.');
+              renderLesson();
+            }
+          });
+        }
+      }
+
+      // ---------- 6. AI TEACHER CHAT ----------
+      function renderChat() {
+        const l = getActiveLesson();
+        $('#chatContextTopic').textContent = l.title;
+        $('#chatContextLevel').textContent = l.level;
+
+        if (!state.chatHistory[l.id]) {
+          state.chatHistory[l.id] = [
+            { role: 'ai', text: `Assalomu alaykum! Hozir "${l.title}" (${l.level}) mavzusidamiz. Istalgan savolingizni bering: sodda tushuntirish, misollar, farqlar yoki yangi mashq so‘rashingiz mumkin.` }
+          ];
+        }
+
+        const box = $('#chatMessages');
+        box.innerHTML = state.chatHistory[l.id].map(m => `
+          <div class="msg ${m.role === 'user' ? 'msg-user' : 'msg-ai'}">${escapeHtml(m.text).replace(/\n/g, '<br>')}</div>
+        `).join('');
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function generateDemoReply(question, lesson) {
+        const q = question.toLowerCase();
+        if (q.includes('sodda') || q.includes('tushunmadim') || q.includes('boshqa usul')) {
+          return `[Demo javob — "${lesson.title}"]\nEng sodda qilib aytganda: ${lesson.summary}\n\nAsosiy formula:\n${lesson.rules[0]?.formula || ''}\n\nOddiy misol: ${lesson.rules[0]?.examples?.[0]?.en || ''} — ${lesson.rules[0]?.examples?.[0]?.uz || ''}`;
+        }
+        if (q.includes('farq') || q.includes('ikki')) {
+          if (lesson.comparison) {
+            const r = lesson.comparison.rows.map(row => `• ${row[0]}: ${row[1]}  vs  ${row[2]}`).join('\n');
+            return `[Demo javob — ${lesson.comparison.title}]\n${r}`;
+          }
+          return `Bu mavzuda o‘xshash shakllarni farqlash uchun gapdagi vaqt so‘ziga va natijaga qarang.`;
+        }
+        if (q.includes('10 ta misol') || q.includes('misol')) {
+          const all = [...(lesson.lifeExamples || []), ...(lesson.rules || []).flatMap(r => r.examples || [])];
+          const text = all.slice(0, 10).map((ex, i) => `${i + 1}. ${ex.en} — ${ex.uz}`).join('\n');
+          return `[Demo javob — "${lesson.title}" misollari]\n${text}`;
+        }
+        if (q.includes('mashq')) {
+          const item = (lesson.quizBasic || [])[Math.floor(Math.random() * (lesson.quizBasic?.length || 1))];
+          if (item) {
+            return `[Kichik mashq — "${lesson.title}"]\n${item.q}\nVariantlar: ${item.opts.join(' / ')}\n(To‘liq 15 ta mashq uchun "Mashqlar" sahifasiga o‘ting!)`;
+          }
+        }
+        if (q.includes('nima uchun') || q.includes('nega')) {
+          return `[Demo javob]\n${lesson.intro.why}\n\n${lesson.rules[0]?.why || ''}`;
+        }
+        return `[Demo rejimi — "${lesson.title}"]\nSavolingiz qabul qilindi: "${question}".\n\nHozircha tashqi AI API ulanmagan, shuning uchun javob dars ichidagi materiallarga tayanadi:\n• ${lesson.keyTakeaways.join('\n• ')}\n\nErkin AI suhbat uchun Sozlamalar bo‘limida xavfsiz backend API URL manzilini ulang.`;
+      }
+
+      async function sendChatMessage(text) {
+        const msg = (text ?? $('#chatInput').value).trim();
+        if (!msg) return;
+        const l = getActiveLesson();
+        if (!state.chatHistory[l.id]) state.chatHistory[l.id] = [];
+
+        state.chatHistory[l.id].push({ role: 'user', text: msg });
+        $('#chatInput').value = '';
+        renderChat();
+
+        let reply = '';
+        if (state.aiMode === 'backend' && state.backendUrl.trim().startsWith('https://')) {
+          try {
+            const resp = await fetch(state.backendUrl.trim(), {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ action: 'chat', topic: l.title, level: l.level, question: msg, sourceText: l.summary })
+            });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const data = await resp.json();
+            reply = data.reply || generateDemoReply(msg, l);
+          } catch (e) {
+            reply = `[Backend ulanish xatosi: ${e.message}]\n` + generateDemoReply(msg, l);
+          }
+        } else {
+          reply = generateDemoReply(msg, l);
+        }
+
+        state.chatHistory[l.id].push({ role: 'ai', text: reply });
+        saveState();
+        renderChat();
+      }
+
+      // ---------- 7. VOICE LESSON (Web Speech API) ----------
+      function speakText(text, lang = 'en-US', rate = 0.92, onEnd = null) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Brauzeringiz ovozli o‘qish (speechSynthesis) ni qo‘llab-quvvatlamaydi.', 'warn');
+          if (onEnd) onEnd();
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text);
+        utt.lang = lang;
+        utt.rate = rate;
+        const voices = window.speechSynthesis.getVoices();
+        if (lang.startsWith('en')) {
+          const picked = $('#voiceEnSelect')?.value;
+          const v = voices.find(x => x.name === picked) || voices.find(x => x.lang.startsWith('en'));
+          if (v) utt.voice = v;
+        } else {
+          const picked = $('#voiceUzSelect')?.value;
+          const v = voices.find(x => x.name === picked) || voices.find(x => x.lang.startsWith('uz'));
+          if (v) utt.voice = v;
+        }
+        utt.onend = () => { if (onEnd) onEnd(); };
+        window.speechSynthesis.speak(utt);
+      }
+
+      function stopSpeech() {
+        isVoicePlaying = false;
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        if ($('#voiceNowPlaying')) $('#voiceNowPlaying').textContent = 'Hozir ijro etilayotgan qism: —';
+      }
+
+      function populateVoiceLists() {
+        if (!('speechSynthesis' in window)) {
+          $('#voiceCapabilityNotice').textContent = 'Brauzeringizda Web Speech API mavjud emas.';
+          return;
+        }
+        const voices = window.speechSynthesis.getVoices();
+        const enVoices = voices.filter(v => v.lang.toLowerCase().startsWith('en'));
+        const uzVoices = voices.filter(v => v.lang.toLowerCase().startsWith('uz'));
+        $('#voiceEnSelect').innerHTML = enVoices.length
+          ? enVoices.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${v.lang})</option>`).join('')
+          : '<option value="">Standart Inglizcha</option>';
+        $('#voiceUzSelect').innerHTML = uzVoices.length
+          ? uzVoices.map(v => `<option value="${escapeHtml(v.name)}">${escapeHtml(v.name)} (${v.lang})</option>`).join('')
+          : '<option value="">Qurilmada uz-UZ ovozi topilmadi (zaxira)</option>';
+        $('#voiceCapabilityNotice').innerHTML = uzVoices.length
+          ? 'Inglizcha va o‘zbekcha ovozlar tayyor!'
+          : 'Inglizcha talaffuz tayyor. O‘zbekcha ovoz qurilmangizda o‘rnatilmagan bo‘lishi mumkin — shunday holatda brauzer standart ovozdan foydalanadi.';
+      }
+
+      function renderVoicePage() {
+        const l = getActiveLesson();
+        populateVoiceLists();
+        const items = [];
+        items.push({ lang: 'en-US', label: 'Mavzu nomi', text: l.title });
+        (l.rules || []).forEach((r, idx) => {
+          (r.examples || []).forEach(ex => {
+            items.push({ lang: 'en-US', label: `${idx + 1}-qoida misoli`, text: ex.en, sub: ex.uz });
+          });
+        });
+        (l.lifeExamples || []).forEach(ex => {
+          items.push({ lang: 'en-US', label: ex.cat, text: ex.en, sub: ex.uz });
+        });
+        voiceQueue = items;
+
+        $('#voiceSentencesList').innerHTML = items.map((it, i) => `
+          <div class="example-item">
+            <div>
+              <span class="badge badge-indigo" style="margin-bottom:4px;">${escapeHtml(it.label)}</span>
+              <div class="example-en">${escapeHtml(it.text)}</div>
+              ${it.sub ? `<div class="example-uz">${escapeHtml(it.sub)}</div>` : ''}
+            </div>
+            <button class="btn btn-secondary btn-sm" data-voice-idx="${i}">▶ Eshitish</button>
+          </div>
+        `).join('');
+      }
+
+      function playVoiceQueueFrom(idx) {
+        if (!voiceQueue.length || idx >= voiceQueue.length) {
+          stopSpeech();
+          return;
+        }
+        isVoicePlaying = true;
+        voiceIndex = idx;
+        const item = voiceQueue[idx];
+        const rate = parseFloat($('#voiceRateSelect').value) || 0.92;
+        $('#voiceNowPlaying').textContent = `Ijro etilmoqda (${idx + 1}/${voiceQueue.length}): ${item.text}`;
+        speakText(item.text, item.lang, rate, () => {
+          if (isVoicePlaying) setTimeout(() => playVoiceQueueFrom(idx + 1), 650);
+        });
+      }
+
+      // ---------- 8. VIDEO LESSON (SLIDES & SCRIPT) ----------
+      function buildVideoSlides(l) {
+        const r1 = l.rules[0] || { name: 'Asosiy qoida', formula: '', explanation: '', examples: [] };
+        const exList = [...(r1.examples || []), ...(l.lifeExamples || []).slice(0, 2)];
+        return [
+          {
+            title: l.title,
+            duration: '~15 soniya',
+            body: `<p style="font-size:18px;">Daraja: <strong>${escapeHtml(l.level)}</strong></p><p>${escapeHtml(l.intro.about)}</p>`,
+            narration: `Salom! Bugungi video darsimiz mavzusi: ${l.title}. ${l.intro.why}`,
+            speakEn: l.title
+          },
+          {
+            title: 'Asosiy qoida va formula',
+            duration: '~25 soniya',
+            body: `<p><strong>${escapeHtml(r1.name)}</strong></p><div style="background:rgba(255,255,255,0.14); padding:10px 14px; border-radius:10px; font-weight:700; margin-top:8px;">${escapeHtml(r1.formula)}</div>`,
+            narration: `${r1.explanation}`,
+            speakEn: r1.examples?.[0]?.en || l.title
+          },
+          {
+            title: 'Ekrandagi inglizcha misollar',
+            duration: '~25 soniya',
+            body: exList.slice(0, 3).map(e => `<p style="margin-bottom:8px;">• <strong>${escapeHtml(e.en)}</strong><br><small style="color:#CBD5E1;">${escapeHtml(e.uz)}</small></p>`).join(''),
+            narration: `Quyidagi misollarga e’tibor bering va ovoz chiqarib takrorlang.`,
+            speakEn: exList[0]?.en || ''
+          },
+          {
+            title: 'Ko‘p uchraydigan xatolar',
+            duration: '~20 soniya',
+            body: `<p>${escapeHtml(r1.mistake || 'Qoidadagi zamon va yordamchi fe’llarni tekshiring.')}</p>`,
+            narration: `Diqqat qiling! O‘quvchilar ko‘pincha aynan shu joyda xato qilishadi.`,
+            speakEn: ''
+          },
+          {
+            title: 'Istisno va maslahat',
+            duration: '~20 soniya',
+            body: `<p>${escapeHtml(r1.exception || 'Mavzuni amaliy misollar bilan mustahkamlang.')}</p>`,
+            narration: `Esda tuting: ${r1.exception || l.summary}`,
+            speakEn: ''
+          },
+          {
+            title: 'Yakuniy xulosa',
+            duration: '~15 soniya',
+            body: `<ul>${(l.keyTakeaways || []).map(k => `<li style="margin-bottom:6px;">${escapeHtml(k)}</li>`).join('')}</ul>`,
+            narration: `${l.summary} Endi "Mashqlar" bo‘limiga o‘tib bilimingizni sinang!`,
+            speakEn: ''
+          }
+        ];
+      }
+
+      function renderVideoPage() {
+        const l = getActiveLesson();
+        const slides = buildVideoSlides(l);
+        if (slideIndex >= slides.length) slideIndex = 0;
+        const s = slides[slideIndex];
+
+        $('#slideBadge').textContent = `Slayd ${slideIndex + 1} / ${slides.length}`;
+        $('#slideDuration').textContent = s.duration;
+        $('#slideTitle').textContent = s.title;
+        $('#slideBody').innerHTML = s.body;
+        $('#slideNarration').textContent = s.narration;
+        $('#slideProgressFill').style.width = `${((slideIndex + 1) / slides.length) * 100}%`;
+
+        $('#fullScriptList').innerHTML = slides.map((sl, i) => `
+          <div class="example-item">
+            <div>
+              <strong>${i + 1}-sahna: ${escapeHtml(sl.title)}</strong> <span class="meta">(${sl.duration})</span>
+              <div class="example-uz" style="margin-top:4px;">${escapeHtml(sl.narration)}</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" data-goto-slide="${i}">Ochish</button>
+          </div>
+        `).join('');
+      }
+
+      function stopSlideAuto() {
+        if (slideTimer) { clearInterval(slideTimer); slideTimer = null; }
+        if ($('#slidePlayBtn')) $('#slidePlayBtn').textContent = '▶ Avto-ijro';
+      }
+
+      // ---------- 9. PRACTICE & ADAPTIVE ENGINE ----------
+      function renderPractice() {
+        const l = getActiveLesson();
+        $('#practiceTopicTitle').textContent = l.title;
+        $('#practiceLevelBadge').textContent = l.level;
+        $('#practiceSummaryBox').style.display = 'none';
+        $('#adaptiveDrillCard').style.display = 'none';
+
+        const renderQList = (list, prefix) => (list || []).map((item, idx) => `
+          <div class="rule-card" style="border-left-color:var(--accent-2);" id="${prefix}-card-${idx}">
+            <p style="font-weight:700; margin-bottom:10px;">${idx + 1}. ${escapeHtml(item.q)}</p>
+            ${item.opts.map((opt, oi) => `
+              <label class="quiz-option" data-qgroup="${prefix}-${idx}" data-oi="${oi}">
+                <input type="radio" name="${prefix}-${idx}" value="${oi}">
+                <span>${escapeHtml(opt)}</span>
+              </label>
+            `).join('')}
+            <div id="${prefix}-fb-${idx}" style="margin-top:8px;"></div>
+          </div>
+        `).join('');
+
+        $('#basicQuizContainer').innerHTML = renderQList(l.quizBasic, 'basic');
+        $('#hardQuizContainer').innerHTML = renderQList(l.quizHard, 'hard');
+      }
+
+      function checkAllPracticeAnswers() {
+        const l = getActiveLesson();
+        let correct = 0;
+        let total = 0;
+        const wrongItems = [];
+
+        const evaluate = (list, prefix) => {
+          (list || []).forEach((item, idx) => {
+            total++;
+            const selected = document.querySelector(`input[name="${prefix}-${idx}"]:checked`);
+            const chosen = selected ? Number(selected.value) : -1;
+            const fb = $(`#${prefix}-fb-${idx}`);
+            const labels = $$(`[data-qgroup="${prefix}-${idx}"]`);
+            labels.forEach(lb => {
+              lb.classList.remove('correct', 'wrong', 'selected');
+              const oi = Number(lb.dataset.oi);
+              if (oi === item.ans) lb.classList.add('correct');
+              else if (oi === chosen && chosen !== item.ans) lb.classList.add('wrong');
+            });
+
+            if (chosen === item.ans) {
+              correct++;
+              fb.innerHTML = `<div class="badge badge-green">✓ To‘g‘ri!</div>`;
+            } else {
+              wrongItems.push(item);
+              fb.innerHTML = `<div class="mistake-box"><strong>Xato.</strong> To‘g‘ri javob: <strong>${escapeHtml(item.opts[item.ans])}</strong><br>Izoh: ${escapeHtml(item.exp)}</div>`;
+            }
+          });
+        };
+
+        evaluate(l.quizBasic, 'basic');
+        evaluate(l.quizHard, 'hard');
+
+        const pct = total ? Math.round((correct / total) * 100) : 0;
+        state.progress.attempts += 1;
+        state.progress.totalAnswered += total;
+        state.progress.totalCorrect += correct;
+        state.progress.mastery[l.id] = Math.max(state.progress.mastery[l.id] || 0, pct);
+
+        if (pct < 80) state.progress.weakTopics[l.title] = pct;
+        else delete state.progress.weakTopics[l.title];
+
+        if (pct >= 80 && !state.progress.completedLessons.includes(l.id)) {
+          state.progress.completedLessons.push(l.id);
+        }
+
+        logActivity(`Test yakunlandi (${l.title}): ${correct}/${total} (${pct}%)`);
+        saveState();
+
+        $('#practiceSummaryBox').style.display = 'block';
+        $('#practiceSummaryBox').innerHTML = `
+          <div class="notice ${pct >= 80 ? 'notice-teal' : 'notice-amber'}">
+            <strong>Natija: ${correct} / ${total} (${pct}%)</strong> —
+            ${pct >= 80 ? 'Ajoyib natija! Mavzuni yaxshi o‘zlashtirdingiz.' : 'Ba’zi joylarni takrorlash foydali bo‘ladi. Quyidagi xatolar izohini o‘qing.'}
+          </div>
+        `;
+
+        if (wrongItems.length > 0) {
+          const drill = wrongItems[0];
+          $('#adaptiveDrillCard').style.display = 'block';
+          $('#adaptiveDrillIntro').textContent = `Siz "${l.title}" mavzusida ${wrongItems.length} ta xato qildingiz. O‘zlashtirmaguningizcha quyidagi qo‘shimcha savolni qayta yechib ko‘ring:`;
+          $('#adaptiveDrillBody').innerHTML = `
+            <p style="font-weight:700;">${escapeHtml(drill.q)}</p>
+            <div class="chip-row">
+              ${drill.opts.map((o, i) => `<button class="btn btn-secondary btn-sm" data-drill-ans="${i}" data-drill-right="${drill.ans}">${escapeHtml(o)}</button>`).join('')}
+            </div>
+            <div id="adaptiveDrillFb"></div>
+          `;
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // ---------- 10. PROGRESS ----------
+      function renderProgress() {
+        $('#progCompleted').textContent = state.progress.completedLessons.length;
+        $('#progAttempts').textContent = state.progress.attempts;
+        const avg = state.progress.totalAnswered ? Math.round((state.progress.totalCorrect / state.progress.totalAnswered) * 100) : 0;
+        $('#progAvgScore').textContent = avg + '%';
+        const weakKeys = Object.keys(state.progress.weakTopics || {});
+        $('#progWeakCount').textContent = weakKeys.length;
+
+        $('#topicMasteryBars').innerHTML = state.lessons.map(l => {
+          const m = state.progress.mastery[l.id] || 0;
+          return `
+            <div style="margin-bottom:12px;">
+              <div class="flex-between"><span>${escapeHtml(l.title)}</span><strong>${m}%</strong></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${m}%;"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        $('#weakAreasBox').innerHTML = weakKeys.length
+          ? weakKeys.map(t => `<div class="notice notice-amber" style="margin-bottom:8px;"><strong>${escapeHtml(t)}</strong> — oxirgi natija: ${state.progress.weakTopics[t]}%. Qayta mashq qilish tavsiya etiladi.</div>`).join('')
+          : '<div class="notice notice-teal">Hozircha zaif mavzular aniqlanmadi. Mashqlar bo‘limida bilimingizni sinang!</div>';
+
+        $('#activityLogBox').innerHTML = state.progress.activity.length
+          ? state.progress.activity.map(a => `<div class="example-item"><span>${escapeHtml(a.text)}</span><span class="meta">${escapeHtml(a.time)}</span></div>`).join('')
+          : '<p class="meta">Hozircha faoliyat tarixi bo‘sh.</p>';
+      }
+
+      // ---------- 11. SAVED LESSONS ----------
+      function renderSavedLessons() {
+        const q = ($('#searchSavedInput').value || '').toLowerCase();
+        const lvl = $('#filterSavedLevel').value;
+        const filtered = state.lessons.filter(l => {
+          const matchQ = !q || l.title.toLowerCase().includes(q) || (l.sourceLabel || '').toLowerCase().includes(q);
+          const matchL = lvl === 'ALL' || l.level === lvl;
+          return matchQ && matchL;
+        });
+
+        $('#savedLessonsGrid').innerHTML = filtered.length ? filtered.map(l => `
+          <div class="card" style="margin:0;">
+            <div class="flex-between" style="margin-bottom:6px;">
+              <span class="badge badge-indigo">${escapeHtml(l.level)}</span>
+              <span class="meta">${escapeHtml(l.sourceLabel)}</span>
+            </div>
+            <h3>${escapeHtml(l.title)}</h3>
+            <p class="meta">${escapeHtml(l.intro.about.slice(0, 100))}...</p>
+            <div class="chip-row" style="margin-bottom:0;">
+              <button class="btn btn-primary btn-sm" data-open-lesson="${escapeHtml(l.id)}">Ochish</button>
+              <button class="btn btn-secondary btn-sm" data-export-lesson="${escapeHtml(l.id)}">⬇ .txt</button>
+              ${!BUILTIN_LESSONS.some(b => b.id === l.id) ? `<button class="btn btn-danger btn-sm" data-delete-lesson="${escapeHtml(l.id)}">O‘chirish</button>` : ''}
+            </div>
+          </div>
+        `).join('') : '<p class="meta">Mos dars topilmadi.</p>';
+      }
+
+      // ---------- DOWNLOAD HELPER ----------
+      function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // ---------- EVENT BINDINGS ----------
+      function bindEvents() {
+        // Sidebar nav
+        $$('.nav-btn').forEach(btn => {
+          btn.addEventListener('click', () => goToPage(btn.dataset.page));
+        });
+
+        // Mobile drawer
+        $('#menuToggle').addEventListener('click', () => {
+          $('#sidebar').classList.toggle('open');
+          $('#sidebarOverlay').classList.toggle('open');
+        });
+        $('#sidebarOverlay').addEventListener('click', () => {
+          $('#sidebar').classList.remove('open');
+          $('#sidebarOverlay').classList.remove('open');
+        });
+
+        // Theme & Quick level
+        $('#themeToggle').addEventListener('click', () => {
+          state.theme = state.theme === 'light' ? 'dark' : 'light';
+          applyVisualSettings();
+          saveState();
+        });
+        $('#settingThemeBtn').addEventListener('click', () => {
+          state.theme = state.theme === 'light' ? 'dark' : 'light';
+          applyVisualSettings();
+          saveState();
+        });
+        $('#quickLevelBtn').addEventListener('click', () => {
+          const order = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+          const next = order[(order.indexOf(state.activeLevel) + 1) % order.length];
+          state.activeLevel = next;
+          $('#levelSelect').value = next;
+          applyVisualSettings();
+          saveState();
+          showToast(`CEFR darajasi: ${next}`);
+        });
+
+        // Topic chips
+        $$('#topicChips .chip').forEach(c => {
+          c.addEventListener('click', () => {
+            $('#topicInput').value = c.dataset.topic;
+            $$('#topicChips .chip').forEach(x => x.classList.remove('active'));
+            c.classList.add('active');
+          });
+        });
+
+        // Generate lesson
+        $('#generateLessonBtn').addEventListener('click', handleGenerateLesson);
+
+        // PDF dropzone
+        const pdfZone = $('#pdfDropZone');
+        const pdfInput = $('#pdfFileInput');
+        pdfZone.addEventListener('click', () => pdfInput.click());
+        pdfInput.addEventListener('change', (e) => processPdfFile(e.target.files[0]));
+        pdfZone.addEventListener('dragover', (e) => { e.preventDefault(); pdfZone.classList.add('drag-over'); });
+        pdfZone.addEventListener('dragleave', () => pdfZone.classList.remove('drag-over'));
+        pdfZone.addEventListener('drop', (e) => { e.preventDefault(); pdfZone.classList.remove('drag-over'); processPdfFile(e.dataTransfer.files[0]); });
+        $('#pdfRunOcrBtn').addEventListener('click', runOcrOnPdfPages);
+        $('#pdfToLessonBtn').addEventListener('click', () => {
+          state.uploadedPdfText = $('#pdfExtractedText').value;
+          $('#sourceTypeSelect').value = 'pdf';
+          $('#sourceNotesInput').value = state.uploadedPdfText.slice(0, 2000);
+          $('#topicInput').value = (state.uploadedPdfName || 'PDF Dars').replace(/\.pdf$/i, '');
+          goToPage('new-lesson');
+        });
+
+        // Image dropzone
+        const imgZone = $('#imgDropZone');
+        const imgInput = $('#imgFileInput');
+        imgZone.addEventListener('click', () => imgInput.click());
+        imgInput.addEventListener('change', (e) => handleImageFiles(e.target.files));
+        imgZone.addEventListener('dragover', (e) => { e.preventDefault(); imgZone.classList.add('drag-over'); });
+        imgZone.addEventListener('dragleave', () => imgZone.classList.remove('drag-over'));
+        imgZone.addEventListener('drop', (e) => { e.preventDefault(); imgZone.classList.remove('drag-over'); handleImageFiles(e.dataTransfer.files); });
+        $('#clearImagesBtn').addEventListener('click', () => {
+          state.uploadedImages = [];
+          state.uploadedImgText = '';
+          $('#ocrResultBox').style.display = 'none';
+          $('#imgQualityWarnings').innerHTML = '';
+          renderImagePreviews();
+        });
+        $('#runOcrBtn').addEventListener('click', runImageOcr);
+        $('#imgToLessonBtn').addEventListener('click', () => {
+          state.uploadedImgText = $('#ocrExtractedText').value || state.uploadedImgText;
+          $('#sourceTypeSelect').value = 'image';
+          $('#sourceNotesInput').value = state.uploadedImgText.slice(0, 2000);
+          $('#topicInput').value = 'Rasm OCR tahlili';
+          goToPage('new-lesson');
+        });
+
+        // Chat
+        $('#sendChatBtn').addEventListener('click', () => sendChatMessage());
+        $('#chatInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChatMessage(); });
+        $$('#chatQuickChips .chip').forEach(c => c.addEventListener('click', () => sendChatMessage(c.dataset.prompt)));
+        $('#clearChatBtn').addEventListener('click', () => {
+          const l = getActiveLesson();
+          state.chatHistory[l.id] = null;
+          saveState();
+          renderChat();
+        });
+
+        // Voice
+        $('#voicePlayAllBtn').addEventListener('click', () => playVoiceQueueFrom(0));
+        $('#voicePauseBtn').addEventListener('click', () => {
+          if ('speechSynthesis' in window) {
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+            else window.speechSynthesis.pause();
+          }
+        });
+        $('#voiceStopBtn').addEventListener('click', stopSpeech);
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.onvoiceschanged = populateVoiceLists;
+        }
+
+        // Video slides
+        $('#slidePrevBtn').addEventListener('click', () => {
+          const total = buildVideoSlides(getActiveLesson()).length;
+          slideIndex = (slideIndex - 1 + total) % total;
+          renderVideoPage();
+        });
+        $('#slideNextBtn').addEventListener('click', () => {
+          const total = buildVideoSlides(getActiveLesson()).length;
+          slideIndex = (slideIndex + 1) % total;
+          renderVideoPage();
+        });
+        $('#slidePlayBtn').addEventListener('click', () => {
+          if (slideTimer) { stopSlideAuto(); return; }
+          $('#slidePlayBtn').textContent = '⏸ To‘xtatish';
+          slideTimer = setInterval(() => {
+            const slides = buildVideoSlides(getActiveLesson());
+            slideIndex = (slideIndex + 1) % slides.length;
+            renderVideoPage();
+          }, 5500);
+        });
+        $('#slideSpeakBtn').addEventListener('click', () => {
+          const s = buildVideoSlides(getActiveLesson())[slideIndex];
+          if (s.speakEn) speakText(s.speakEn, 'en-US', 0.92);
+          else showToast('Bu slaydda inglizcha misol yo‘q.', 'warn');
+        });
+        const getFullScript = () => {
+          const l = getActiveLesson();
+          return buildVideoSlides(l).map((s, i) => `${i + 1}-SAHNA: ${s.title} (${s.duration})\nDiktor: ${s.narration}\n`).join('\n');
+        };
+        $('#copyScriptBtn').addEventListener('click', () => {
+          const txt = getFullScript();
+          if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast('Ssenariy nusxalandi!')).catch(() => fallbackCopy(txt));
+          else fallbackCopy(txt);
+        });
+        $('#downloadScriptBtn').addEventListener('click', () => {
+          downloadTextFile(`${getActiveLesson().title}-video-ssenariy.txt`, getFullScript());
+        });
+
+        // Practice
+        $('#checkAllAnswersBtn').addEventListener('click', checkAllPracticeAnswers);
+        $('#resetPracticeBtn').addEventListener('click', renderPractice);
+
+        // Saved lessons filters
+        $('#searchSavedInput').addEventListener('input', renderSavedLessons);
+        $('#filterSavedLevel').addEventListener('change', renderSavedLessons);
+
+        // Settings
+        $('#settingBodyFont').addEventListener('change', (e) => { state.bodyFont = e.target.value; applyVisualSettings(); saveState(); });
+        $('#settingFontSize').addEventListener('input', (e) => { state.fontSize = Number(e.target.value); applyVisualSettings(); saveState(); });
+        $('#saveSettingsBtn').addEventListener('click', () => {
+          const mode = $('#settingAiMode').value;
+          const url = $('#settingBackendUrl').value.trim();
+          if (mode === 'backend' && url && !url.startsWith('https://')) {
+            showToast('Xavfsizlik uchun faqat https:// endpoint kiriting.', 'error');
+            return;
+          }
+          state.aiMode = mode;
+          state.backendUrl = url;
+          applyVisualSettings();
+          saveState();
+          showToast('Sozlamalar saqlandi!');
+        });
+        $('#toggleBackendExampleBtn').addEventListener('click', () => {
+          const box = $('#backendExampleBox');
+          box.style.display = box.style.display === 'none' ? 'block' : 'none';
+        });
+        $('#exportDataBtn').addEventListener('click', () => {
+          downloadTextFile('teacher-english-backup.json', JSON.stringify(state, null, 2), 'application/json');
+          showToast('Backup fayl yuklab olindi.');
+        });
+        $('#resetAllDataBtn').addEventListener('click', () => {
+          openModal('Demo holatiga qaytarish', 'Barcha saqlangan natijalar, chat tarixi va maxsus darslar o‘chiriladi. Davom etasizmi?', () => {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            state = JSON.parse(JSON.stringify(defaultState));
+            applyVisualSettings();
+            goToPage('home');
+            showToast('Platforma boshlang‘ich holatiga qaytarildi.');
+          });
+        });
+
+        // Modal buttons
+        $('#modalCancelBtn').addEventListener('click', closeModal);
+        $('#modalConfirmBtn').addEventListener('click', () => {
+          const cb = modalCallback;
+          closeModal();
+          if (cb) cb();
+        });
+
+        // Delegated clicks for dynamic elements
+        document.body.addEventListener('click', (e) => {
+          const gotoBtn = e.target.closest('[data-goto]');
+          if (gotoBtn) { goToPage(gotoBtn.dataset.goto); return; }
+
+          const openLessonBtn = e.target.closest('[data-open-lesson]');
+          if (openLessonBtn) {
+            state.activeLessonId = openLessonBtn.dataset.openLesson;
+            goToPage('lesson');
+            return;
+          }
+
+          const speakBtn = e.target.closest('[data-speak]');
+          if (speakBtn) { speakText(speakBtn.dataset.speak, 'en-US', 0.92); return; }
+
+          const voiceIdxBtn = e.target.closest('[data-voice-idx]');
+          if (voiceIdxBtn) { playVoiceQueueFrom(Number(voiceIdxBtn.dataset.voiceIdx)); return; }
+
+          const gotoSlideBtn = e.target.closest('[data-goto-slide]');
+          if (gotoSlideBtn) { slideIndex = Number(gotoSlideBtn.dataset.gotoSlide); renderVideoPage(); return; }
+
+          const expBtn = e.target.closest('[data-export-lesson]');
+          if (expBtn) {
+            const ls = state.lessons.find(x => x.id === expBtn.dataset.exportLesson);
+            if (ls) {
+              const txt = `${ls.title} (${ls.level})\n\n${ls.intro.about}\n\n` + ls.rules.map(r => `${r.name}\n${r.formula}\n${r.explanation}`).join('\n\n') + `\n\nXulosa:\n${ls.summary}`;
+              downloadTextFile(`${ls.title}.txt`, txt);
+            }
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-lesson]');
+          if (delBtn) {
+            const id = delBtn.dataset.deleteLesson;
+            openModal('Darsni o‘chirish', 'Ushbu saqlangan darsni o‘chirmoqchimisiz?', () => {
+              state.lessons = state.lessons.filter(x => x.id !== id);
+              if (state.activeLessonId === id) state.activeLessonId = state.lessons[0]?.id;
+              saveState();
+              renderSavedLessons();
+              showToast('Dars o‘chirildi.');
+            });
+            return;
+          }
+
+          const drillBtn = e.target.closest('[data-drill-ans]');
+          if (drillBtn) {
+            const ok = Number(drillBtn.dataset.drillAns) === Number(drillBtn.dataset.drillRight);
+            $('#adaptiveDrillFb').innerHTML = ok
+              ? '<div class="notice notice-teal" style="margin-top:8px;">Barakalla! Endi to‘g‘ri javobni topdingiz.</div>'
+              : '<div class="notice notice-danger" style="margin-top:8px;">Yana bir bor urinib ko‘ring — dars qoidasini qayta tekshiring.</div>';
+          }
+        });
+
+        window.addEventListener('online', updateOnlineStatus);
+        window.addEventListener('offline', updateOnlineStatus);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Ssenariy nusxalandi!'); } catch (e) {}
+        ta.remove();
+      }
+
+      // ---------- INIT ----------
+      function init() {
+        applyVisualSettings();
+        updateOnlineStatus();
+        bindEvents();
+        goToPage(state.activePage || 'home');
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
