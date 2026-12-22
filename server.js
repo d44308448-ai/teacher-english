@@ -10,7 +10,7 @@ dotenv.config();
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 
 app.set("trust proxy", 1);
 
@@ -44,7 +44,12 @@ const apiLimiter = rateLimit({
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// index.html ni ham public/, ham asosiy papkadan ochish
 app.use(express.static(path.join(__dirname, "public")));
+app.get("/", (_req, res) => {
+  res.sendFile(path.join(__dirname, "index.html"));
+});
 
 app.get("/health", (_req, res) => {
   res.status(200).json({
@@ -72,21 +77,75 @@ function buildPrompt({ action, topic, level, sourceType, sourceText, question })
       .join("\n\n");
   }
 
-  return [
-    "Sen ingliz tili o‘qituvchisisan. Quyidagi material asosida o‘zbek tilida eng sodda, tizimli va amaliy dars tayyorla.",
-    `Mavzu: ${safeTopic}`,
-    `O‘quvchi darajasi (CEFR): ${safeLevel}`,
-    `Manba turi: ${sourceType || "topic"}`,
-    trimmedSource
-      ? `Ajratilgan manba matni:\n${trimmedSource}`
-      : "Qo‘shimcha matn berilmagan — mavzuni noldan tushuntir.",
-    `Dars tarkibida albatta bo‘lsin:
-1. Qisqa va sodda tushuntirish (o‘zbek tilida)
-2. Asosiy qoida va formulalar
-3. Hayotiy inglizcha misollar (tarjimasi va izohi bilan)
-4. Ko‘p uchraydigan xatolar va maslahatlar
-5. 5 ta amaliy mashq (oxirida javoblari bilan)`,
-  ].join("\n\n");
+  return `Sen o‘zbek tilida dars o‘tadigan professional ingliz tili o‘qituvchisisan.
+Quyidagi mavzu va manba asosida ${safeLevel} darajaga mos, sodda o‘zbek tilida TO‘LIQ dars JSON obyektini yarat.
+Faqat va faqat toza JSON qaytar (hech qanday markdown \`\`\` belgisiz).
+
+Mavzu: ${safeTopic}
+CEFR darajasi: ${safeLevel}
+Manba turi: ${sourceType || "topic"}
+Manba matni: ${trimmedSource || "Faqat mavzu nomi berilgan"}
+
+JSON tuzilmasi AYNAN quyidagicha bo‘lsin:
+{
+  "title": "${safeTopic}",
+  "level": "${safeLevel}",
+  "sourceLabel": "Gemini AI (${GEMINI_MODEL})",
+  "sourceFaithfulness": "Qisqa izoh (o‘zbek tilida)",
+  "warnings": [],
+  "intro": {
+    "about": "Mavzu nima haqida?",
+    "why": "Nima uchun kerak?",
+    "where": "Qayerda ishlatiladi?",
+    "daily": "Kundalik hayotda qo‘llanilishi"
+  },
+  "rules": [
+    {
+      "name": "1. Qoida nomi",
+      "explanation": "Sodda o‘zbekcha tushuntirish",
+      "formula": "Formula",
+      "why": "Nima uchun shunday?",
+      "examples": [
+        { "en": "English sentence", "uz": "O‘zbekcha tarjima" },
+        { "en": "English sentence 2", "uz": "O‘zbekcha tarjima 2" }
+      ],
+      "mistake": "Xato va to‘g‘ri shakli",
+      "exception": "Istisno yoki eslatma"
+    }
+  ],
+  "lifeExamples": [
+    { "cat": "Kundalik hayot", "en": "English sentence", "uz": "O‘zbekcha tarjima" }
+  ],
+  "comparison": {
+    "title": "Taqqoslash jadvali nomi",
+    "headers": ["Belgi", "1-holat", "2-holat"],
+    "rows": [["Qator", "Qiymat 1", "Qiymat 2"]]
+  },
+  "summary": "Qisqa yakuniy xulosa",
+  "keyTakeaways": ["Muhim fikr 1", "Muhim fikr 2", "Muhim fikr 3"],
+  "quizBasic": [
+    {
+      "q": "Savol matni",
+      "opts": ["A variant", "B variant", "C variant", "D variant"],
+      "ans": 0,
+      "exp": "O‘zbekcha izoh"
+    }
+  ],
+  "quizHard": [
+    {
+      "q": "Murakkabroq savol",
+      "opts": ["A variant", "B variant", "C variant", "D variant"],
+      "ans": 0,
+      "exp": "O‘zbekcha izoh"
+    }
+  ]
+}
+
+Talablar:
+- "rules" ichida kamida 2-3 ta to‘liq qoida bo‘lsin.
+- "lifeExamples" ichida 6 ta hayotiy misol (Kundalik hayot, Universitet, Oila, Ta’lim, Ish, IELTS) bo‘lsin.
+- "quizBasic" ichida 10 ta, "quizHard" ichida 5 ta sifatli test savoli bo‘lsin.
+- Har bir savolda "ans" — to‘g‘ri javob indeksi (0, 1, 2 yoki 3).`;
 }
 
 app.post("/api/teacher-english", apiLimiter, async (req, res) => {
@@ -124,6 +183,11 @@ app.post("/api/teacher-english", apiLimiter, async (req, res) => {
     GEMINI_MODEL
   )}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
 
+  const generationConfig =
+    action === "chat"
+      ? { temperature: 0.6 }
+      : { temperature: 0.4, responseMimeType: "application/json" };
+
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 60000);
@@ -134,9 +198,7 @@ app.post("/api/teacher-english", apiLimiter, async (req, res) => {
       signal: controller.signal,
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: action === "chat" ? 0.6 : 0.4,
-        },
+        generationConfig,
       }),
     });
 
@@ -165,7 +227,22 @@ app.post("/api/teacher-english", apiLimiter, async (req, res) => {
       });
     }
 
-    return res.status(200).json(action === "chat" ? { reply: text } : { lesson: text });
+    if (action === "chat") {
+      return res.status(200).json({ reply: text });
+    }
+
+    try {
+      const cleaned = text.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      const lessonObj = JSON.parse(cleaned);
+      if (!lessonObj.title) lessonObj.title = topic || "Yangi dars";
+      lessonObj.id = lessonObj.id || `ai-${Date.now()}`;
+      return res.status(200).json({ lesson: lessonObj });
+    } catch (parseErr) {
+      console.error("JSON parse error:", parseErr.message);
+      return res.status(502).json({
+        error: "AI dars JSON formatini noto‘g‘ri qaytardi. Qayta urinib ko‘ring.",
+      });
+    }
   } catch (err) {
     if (err.name === "AbortError") {
       return res.status(504).json({ error: "AI serverdan javob kutish vaqti tugadi." });
